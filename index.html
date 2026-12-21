@@ -1090,20 +1090,26 @@ function cleanSpeechText(str) {
     .replace(/sb\.|sth\./g, m => (m === "sb." ? "somebody" : "something"))
     .replace(/\//g, " or ")
     .replace(/…|\.\.\./g, " ")
-    .replace(/[“”"]/g, "")
+    .replace(/[–—]/g, ", ")
+    .replace(/[;:()\[\]]/g, ", ")
+    .replace(/[“”"']/g, m => (m === "'" ? "'" : ""))
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\s*,\s*,+/g, ", ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-let activeAudio = null;
+const sharedAudio = new Audio();
+sharedAudio.preload = "auto";
+let speechSessionId = 0;
+
 function stopSpeech() {
-  if (activeAudio) {
-    try {
-      activeAudio.pause();
-      activeAudio.src = "";
-    } catch (e) {}
-    activeAudio = null;
-  }
+  speechSessionId++;
+  try {
+    sharedAudio.onended = null;
+    sharedAudio.onerror = null;
+    sharedAudio.pause();
+  } catch (e) {}
   if ("speechSynthesis" in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
@@ -1115,20 +1121,13 @@ function speakOfflineFallback(text) {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = state.settings.accent || "en-GB";
     utter.rate = 0.94;
-    const voices = window.speechSynthesis.getVoices();
-    if (voices && voices.length) {
-      const exact = voices.find(v => v.lang && v.lang.toLowerCase() === utter.lang.toLowerCase());
-      const prefix = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
-      if (exact) utter.voice = exact;
-      else if (prefix) utter.voice = prefix;
-    }
     window.speechSynthesis.speak(utter);
   } catch (e) {}
 }
 
-function splitIntoChunks(text, maxLen = 160) {
+function splitIntoChunks(text, maxLen = 85) {
   if (text.length <= maxLen) return [text];
-  const parts = text.match(/[^.!?;:,]+[.!?;:,]?/g) || [text];
+  const parts = text.match(/[^.!?,]+[.!?,]?/g) || [text];
   const chunks = [];
   let cur = "";
   for (const p of parts) {
@@ -1159,45 +1158,50 @@ function speak(text) {
   const cleaned = cleanSpeechText(text);
   if (!cleaned) return;
   stopSpeech();
+  const sid = speechSessionId;
 
   const type = state.settings.accent === "en-US" ? 2 : 1; // 1=UK, 2=US
-  const chunks = splitIntoChunks(cleaned, 160);
+  const wordCount = cleaned.split(/\s+/).length;
+  const isSentence = wordCount > 3 || cleaned.length > 30;
+  const chunks = isSentence ? splitIntoChunks(cleaned, 85) : [cleaned];
   let idx = 0;
 
-  const playNext = () => {
-    if (idx >= chunks.length) {
-      activeAudio = null;
-      return;
-    }
-    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunks[idx])}&type=${type}`;
-    const audio = new Audio();
-    audio.preload = "auto";
-    audio.src = url;
-    activeAudio = audio;
-    idx++;
+  const playChunk = (useFallbackParam = false) => {
+    if (sid !== speechSessionId || idx >= chunks.length) return;
+    const chunk = chunks[idx];
+    const query = isSentence && !useFallbackParam
+      ? `audio=${encodeURIComponent(chunk)}&le=eng`
+      : `audio=${encodeURIComponent(chunk)}&type=${type}`;
+    sharedAudio.src = `https://dict.youdao.com/dictvoice?${query}`;
 
-    audio.onended = () => {
-      if (activeAudio === audio) playNext();
+    sharedAudio.onended = () => {
+      if (sid !== speechSessionId) return;
+      idx++;
+      playChunk(false);
     };
-    audio.onerror = () => {
-      if (activeAudio === audio) {
-        activeAudio = null;
+    sharedAudio.onerror = () => {
+      if (sid !== speechSessionId) return;
+      if (isSentence && !useFallbackParam) {
+        playChunk(true);
+      } else {
         speakOfflineFallback(cleaned);
       }
     };
 
-    const p = audio.play();
+    const p = sharedAudio.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
-        if (activeAudio === audio) {
-          activeAudio = null;
+        if (sid !== speechSessionId) return;
+        if (isSentence && !useFallbackParam) {
+          playChunk(true);
+        } else {
           speakOfflineFallback(cleaned);
         }
       });
     }
   };
 
-  playNext();
+  playChunk(false);
 }
 
 function shuffleArr(arr) {

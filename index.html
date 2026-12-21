@@ -1089,14 +1089,30 @@ function cleanSpeechText(str) {
     .replace(/\*\*/g, "")
     .replace(/sb\.|sth\./g, m => (m === "sb." ? "somebody" : "something"))
     .replace(/\//g, " or ")
-    .replace(/…|\.\.\./g, " ");
+    .replace(/…|\.\.\./g, " ")
+    .replace(/[“”"]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function speak(text) {
+let activeAudio = null;
+function stopSpeech() {
+  if (activeAudio) {
+    try {
+      activeAudio.pause();
+      activeAudio.src = "";
+    } catch (e) {}
+    activeAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function speakOfflineFallback(text) {
   if (!("speechSynthesis" in window)) return;
   try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(cleanSpeechText(text));
+    const utter = new SpeechSynthesisUtterance(text);
     utter.lang = state.settings.accent || "en-GB";
     utter.rate = 0.94;
     const voices = window.speechSynthesis.getVoices();
@@ -1108,6 +1124,80 @@ function speak(text) {
     }
     window.speechSynthesis.speak(utter);
   } catch (e) {}
+}
+
+function splitIntoChunks(text, maxLen = 160) {
+  if (text.length <= maxLen) return [text];
+  const parts = text.match(/[^.!?;:,]+[.!?;:,]?/g) || [text];
+  const chunks = [];
+  let cur = "";
+  for (const p of parts) {
+    const piece = p.trim();
+    if (!piece) continue;
+    if ((cur + " " + piece).trim().length <= maxLen) {
+      cur = (cur + " " + piece).trim();
+    } else {
+      if (cur) chunks.push(cur);
+      if (piece.length <= maxLen) {
+        cur = piece;
+      } else {
+        const words = piece.split(/\s+/);
+        let buf = "";
+        for (const w of words) {
+          if ((buf + " " + w).trim().length <= maxLen) buf = (buf + " " + w).trim();
+          else { if (buf) chunks.push(buf); buf = w; }
+        }
+        cur = buf;
+      }
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+
+function speak(text) {
+  const cleaned = cleanSpeechText(text);
+  if (!cleaned) return;
+  stopSpeech();
+
+  const type = state.settings.accent === "en-US" ? 2 : 1; // 1=UK, 2=US
+  const chunks = splitIntoChunks(cleaned, 160);
+  let idx = 0;
+
+  const playNext = () => {
+    if (idx >= chunks.length) {
+      activeAudio = null;
+      return;
+    }
+    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunks[idx])}&type=${type}`;
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.src = url;
+    activeAudio = audio;
+    idx++;
+
+    audio.onended = () => {
+      if (activeAudio === audio) playNext();
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) {
+        activeAudio = null;
+        speakOfflineFallback(cleaned);
+      }
+    };
+
+    const p = audio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        if (activeAudio === audio) {
+          activeAudio = null;
+          speakOfflineFallback(cleaned);
+        }
+      });
+    }
+  };
+
+  playNext();
 }
 
 function shuffleArr(arr) {
@@ -1627,6 +1717,7 @@ function renderSentences() {
           ${isRetry ? `<span class="badge retry">回炉复习</span>` : ""}
         </div>
         <div class="card-tools">
+          <button class="mini-btn" id="btnSentSpeak" title="朗读本句">🔊</button>
           <button class="mini-btn" id="btnSentPrev" title="上一句" ${sentHistory.length === 0 ? "disabled" : ""}>↩</button>
           <button class="mini-btn ${isStarred ? "starred" : ""}" id="btnSentStar" title="收藏难句">${isStarred ? "★" : "☆"}</button>
         </div>
@@ -1641,6 +1732,7 @@ function renderSentences() {
     <div class="action-dock">${dockHtml}</div>
   `;
 
+  document.getElementById("btnSentSpeak").onclick = () => speak(item.en);
   document.getElementById("btnSentPrev").onclick = prevSent;
   document.getElementById("btnSentStar").onclick = () => toggleSentStar(item.id);
 

@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16a37f">
+<meta name="mobile-web-app-capable" content="yes">
+<title>卓越研究生英语（人文篇）背词卡片 · Units 1-5</title>
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --surface: #ffffff;
+    --surface-2: #edf3f1;
+    --text: #1c2826;
+    --text-sub: #5c6e6a;
+    --text-muted: #8a9b97;
+    --border: #e1eae7;
+    --primary: #16a37f;
+    --primary-dark: #118466;
+    --primary-soft: rgba(22, 163, 127, 0.12);
+    --warn: #e69519;
+    --warn-soft: rgba(230, 149, 25, 0.13);
+    --danger: #e05252;
+    --danger-soft: rgba(224, 82, 82, 0.12);
+    --shadow: 0 8px 24px rgba(17, 45, 38, 0.07);
+    --radius: 18px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  [data-theme="dark"] {
+    --bg: #101716;
+    --surface: #182220;
+    --surface-2: #202d2a;
+    --text: #ebf2f0;
+    --text-sub: #a6b7b3;
+    --text-muted: #728580;
+    --border: #273733;
+    --primary: #20b890;
+    --primary-dark: #189674;
+    --primary-soft: rgba(32, 184, 144, 0.16);
+    --warn: #f0a738;
+    --warn-soft: rgba(240, 167, 56, 0.16);
+    --danger: #ef6a6a;
+    --danger-soft: rgba(239, 106, 106, 0.16);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 12px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: transparent;
+  }
+
+  /* Filter strip */
+  .filter-bar {
+    padding: 4px 16px 10px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* View containers */
+  .view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding: 0 16px calc(76px + var(--safe-bottom));
+  }
+  .view.active { display: flex; }
+
+  /* Study Progress Bar */
+  .progress-wrap {
+    margin-bottom: 12px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+  .progress-meta strong { color: var(--primary); }
+  .progress-track {
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #36c9a2);
+    border-radius: 999px;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Flashcard */
+  .card-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+    position: relative;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .badge-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--text-sub);
+  }
+  .badge.phrase {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .badge.retry {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .card-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mini-btn {
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-sub);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mini-btn:active { transform: scale(0.92); }
+  .mini-btn.starred {
+    color: #f0a738;
+    background: var(--warn-soft);
+  }
+  .mini-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .word-hero {
+    text-align: center;
+    padding: 14px 4px 16px;
+  }
+  .word-text {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    word-break: break-word;
+    margin: 0 0 10px;
+  }
+  .word-text.long { font-size: 25px; }
+  .phonetic-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phonetic-row:active { transform: scale(0.96); }
+  .phonetic {
+    font-size: 14px;
+    color: var(--text-sub);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .speak-tag {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Meaning & Example sections */
+  .reveal-box {
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+    animation: fadeIn 0.18s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .meaning-block {
+    background: var(--primary-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .meaning-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .meaning-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .example-block {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .example-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .example-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .example-speak {
+    border: none;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .example-en {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 0;
+  }
+  .example-en mark {
+    background: transparent;
+    color: var(--primary);
+    font-weight: 800;
+    border-bottom: 2px solid var(--primary);
+    padding: 0 1px;
+  }
+  .example-zh {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-sub);
+    margin: 7px 0 0;
+  }
+  .hint-placeholder {
+    margin-top: auto;
+    padding: 20px 10px 6px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* Action Bar (Shanbay-style bottom thumb buttons) */
+  .action-dock {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 9px;
+  }
+  .btn-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .act-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .act-btn:active { transform: scale(0.96); }
+  .act-btn small {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.82;
+  }
+  .act-know {
+    background: var(--primary);
+    color: #fff;
+  }
+  .act-fuzzy {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .act-forgot {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .act-next {
+    background: var(--primary);
+    color: #fff;
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+  }
+  .act-sub-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    padding: 6px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* Empty / Completed Card */
+  .done-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .done-icon { font-size: 44px; margin-bottom: 10px; }
+  .done-card h2 { margin: 0 0 8px; font-size: 20px; }
+  .done-card p { margin: 0 0 20px; color: var(--text-sub); font-size: 14px; line-height: 1.6; }
+  .done-actions { display: flex; flex-direction: column; gap: 10px; }
+
+  /* Word List View */
+  .list-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .list-toggles {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .list-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+  }
+  .list-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .list-word {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .list-phon {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 6px;
+    font-weight: 400;
+  }
+  .list-meaning {
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+  .list-example {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .list-example mark {
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .masked {
+    background: var(--surface-2);
+    color: transparent !important;
+    border-radius: 6px;
+    user-select: none;
+  }
+  .masked::after {
+    content: "点击查看";
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .status-dot {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .status-dot.mastered { background: var(--primary-soft); color: var(--primary); }
+  .status-dot.learning { background: var(--warn-soft); color: var(--warn); }
+  .status-dot.new { background: var(--surface-2); color: var(--text-muted); }
+
+  /* Stats & Settings View */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+  .unit-stat-row {
+    margin-bottom: 10px;
+  }
+  .unit-stat-row:last-child { margin-bottom: 0; }
+  .unit-stat-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .setting-row:first-of-type { padding-top: 0; }
+  .setting-info strong { display: block; font-size: 14px; }
+  .setting-info span { font-size: 12px; color: var(--text-muted); }
+
+  /* Switch */
+  .switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline.danger {
+    color: var(--danger);
+    border-color: var(--danger-soft);
+    background: var(--danger-soft);
+  }
+  .backup-box {
+    width: 100%;
+    min-height: 70px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-family: monospace;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px 8px calc(6px + var(--safe-bottom));
+    z-index: 30;
+  }
+  .nav-item {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 0;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-item .nav-ic { font-size: 18px; line-height: 1.1; }
+  .nav-item.active { color: var(--primary); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(84px + var(--safe-bottom));
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(24, 34, 32, 0.92);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 50;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">卓越研究生英语 · 人文篇</div>
+      <div class="brand-sub" id="topSubtitle">Reading A · Units 1–5（231 词）</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnShuffle" title="乱序/顺序切换">顺序</button>
+      <button class="icon-btn" id="btnTheme" title="日间/夜间模式">🌙</button>
+    </div>
+  </header>
+
+  <div class="filter-bar" id="scopeBar">
+    <button class="chip active" data-scope="all">全部 (231)</button>
+    <button class="chip" data-scope="u1">Unit 1</button>
+    <button class="chip" data-scope="u2">Unit 2</button>
+    <button class="chip" data-scope="u3">Unit 3</button>
+    <button class="chip" data-scope="u4">Unit 4</button>
+    <button class="chip" data-scope="u5">Unit 5</button>
+    <button class="chip" data-scope="phrases">仅短语 (12)</button>
+    <button class="chip" data-scope="starred">生词本</button>
+  </div>
+
+  <!-- VIEW 1: STUDY -->
+  <main class="view active" id="viewStudy">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progText">本轮进度：<strong>0 / 0</strong></span>
+        <span id="retryText">待回炉：0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progFill"></div>
+      </div>
+    </div>
+
+    <div class="card-stage" id="cardStage"></div>
+  </main>
+
+  <!-- VIEW 2: LIST -->
+  <section class="view" id="viewList">
+    <div class="list-controls">
+      <input type="search" class="search-input" id="searchInput" placeholder="搜索英文单词或中文释义...">
+      <div class="list-toggles">
+        <button class="chip active" data-lfilter="all">全部</button>
+        <button class="chip" data-lfilter="unmastered">未掌握</button>
+        <button class="chip" data-lfilter="mastered">已掌握</button>
+        <button class="chip" id="btnMaskZh">遮挡中文</button>
+        <button class="chip" id="btnMaskEn">遮挡英文</button>
+      </div>
+    </div>
+    <div class="word-list" id="wordList"></div>
+  </section>
+
+  <!-- VIEW 3: STATS & SETTINGS -->
+  <section class="view" id="viewStats">
+    <div class="panel">
+      <h3 class="panel-title">学习总览</h3>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statMastered">0</div>
+          <div class="stat-label">已掌握</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statRemaining">231</div>
+          <div class="stat-label">待学习</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statStarred">0</div>
+          <div class="stat-label">生词本</div>
+        </div>
+      </div>
+      <div id="unitStatsList"></div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">背词偏好</h3>
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>切词自动发音</strong>
+          <span>切换到新单词时自动朗读一遍</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optAutoSpeak"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>发音口音</strong>
+          <span>默认英音（与词表 IPA 一致），可切美音</span>
+        </div>
+        <button class="btn-outline" id="btnAccent">英音 UK</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>点「认识」直接切下一词</strong>
+          <span>关闭时先展示释义确认，再点「下一个」</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optQuickNext"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>只背未掌握的词</strong>
+          <span>开启后自动跳过已标熟的单词</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optOnlyUnmastered"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">进度备份与重置</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-outline" id="btnExport">导出进度文本</button>
+        <button class="btn-outline" id="btnImport">导入进度</button>
+        <button class="btn-outline danger" id="btnResetScope">重置当前分组进度</button>
+      </div>
+      <textarea class="backup-box" id="backupBox" placeholder="点击「导出进度文本」可复制保存；重装或换浏览器时粘贴到这里再点「导入进度」。"></textarea>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="study">
+      <span class="nav-ic">📖</span>
+      <span>背单词</span>
+    </button>
+    <button class="nav-item" data-tab="list">
+      <span class="nav-ic">📑</span>
+      <span>词表速览</span>
+    </button>
+    <button class="nav-item" data-tab="stats">
+      <span class="nav-ic">⚙️</span>
+      <span>统计与设置</span>
+    </button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const UNIT_META = {"1":{"title":"Minds woven in words","reading":"How language shapes the way we think"},"2":{"title":"The grace of verse","reading":"The scientific underpinnings of poetry"},"3":{"title":"Gems of the earth","reading":"Is the World Heritage status enough to save endangered sites?"},"4":{"title":"Decoding art","reading":"Butterflies: The ultimate icon of our fragility"},"5":{"title":"Bringing vitality to villages","reading":"Rural revitalization: Tapping into new opportunities"}};
+const VOCAB = [{"unit":1,"type":"word","word":"dazzling","phonetic":"/ˈdæz(ə)lɪŋ/","meaning":"a. 眼花缭乱的；炫目的","example":"The museum unveiled a **dazzling** collection of ancient calligraphy.","translation":"博物馆展出了一批令人眼花缭乱的古代书法珍品。","id":"u1_001"},{"unit":1,"type":"word","word":"array","phonetic":"/əˈreɪ/","meaning":"n. 大堆；大群；大量","example":"Scholars drew on a vast **array** of historical archives to test the hypothesis.","translation":"学者们借助大量历史档案来检验这一假设。","id":"u1_002"},{"unit":1,"type":"word","word":"innumerable","phonetic":"/ɪˈnjuːmərəb(ə)l/","meaning":"a. 多得数不清的；很多的","example":"Human cognition is shaped by **innumerable** subtle cues in daily speech.","translation":"人类认知受到日常言语中数不清的微妙线索塑造。","id":"u1_003"},{"unit":1,"type":"word","word":"reputed","phonetic":"/rɪˈpjuːtɪd/","meaning":"a. 据称的；号称的","example":"The manuscript is **reputed** to be the oldest surviving grammar of the dialect.","translation":"这份手稿据称是该方言现存最古老的语法著作。","id":"u1_004"},{"unit":1,"type":"word","word":"controversy","phonetic":"/ˈkɒntrəvɜːsi/","meaning":"n. 争论；辩论；论战","example":"The theory of linguistic determinism has sparked decades of **controversy**.","translation":"语言决定论引发了长达数十年的学术争论。","id":"u1_005"},{"unit":1,"type":"word","word":"anthropologist","phonetic":"/ˌænθrəˈpɒlədʒɪst/","meaning":"n. 人类学家","example":"The **anthropologist** spent two years documenting oral traditions in remote villages.","translation":"这位人类学家花了两年时间记录偏远村庄的口述传统。","id":"u1_006"},{"unit":1,"type":"word","word":"empirical","phonetic":"/ɪmˈpɪrɪk(ə)l/","meaning":"a. 以实验（或经验）为依据的；经验主义的","example":"Further **empirical** evidence is needed to confirm the link between grammar and memory.","translation":"还需要更多实证依据来确认语法与记忆之间的联系。","id":"u1_007"},{"unit":1,"type":"word","word":"reside","phonetic":"/rɪˈzaɪd/","meaning":"vi. 居住；定居","example":"Several indigenous communities still **reside** along the northern coast.","translation":"多个原住民群体至今仍居住在北部海岸沿线。","id":"u1_008"},{"unit":1,"type":"word","word":"Aboriginal","phonetic":"/ˌæbəˈrɪdʒənl/","meaning":"a. 澳大利亚土著的","example":"Researchers studied how **Aboriginal** speakers encode spatial directions.","translation":"研究人员考察了澳大利亚土著语使用者如何表达空间方向。","id":"u1_009"},{"unit":1,"type":"word","word":"cardinal","phonetic":"/ˈkɑːdɪnl/","meaning":"a. 最重要的；基本的","example":"Some languages rely on **cardinal** directions rather than left and right.","translation":"有些语言依赖基本方位（东西南北）而非左右来指明方向。","id":"u1_010"},{"unit":1,"type":"word","word":"consequence","phonetic":"/ˈkɒnsɪkwəns/","meaning":"n. 结果；后果","example":"The choice of metaphor carries an unexpected **consequence** for policy debates.","translation":"隐喻的选择会给政策辩论带来意想不到的后果。","id":"u1_011"},{"unit":1,"type":"word","word":"oriented","phonetic":"/ˈɔːrientɪd/","meaning":"a. 有方向感的","example":"Even in an unfamiliar room, the participants remained remarkably well **oriented**.","translation":"即使在陌生的房间里，受试者依然保持着极佳的方向感。","id":"u1_012"},{"unit":1,"type":"word","word":"navigational","phonetic":"/ˌnævɪˈɡeɪʃənl/","meaning":"a. 导航的","example":"Early seafarers developed extraordinary **navigational** skills using star patterns.","translation":"早期航海者利用星象发展出了非凡的导航技能。","id":"u1_013"},{"unit":1,"type":"word","word":"feat","phonetic":"/fiːt/","meaning":"n. 技艺；武艺；功绩","example":"Deciphering the forgotten script was hailed as a remarkable scholarly **feat**.","translation":"破译这一失传文字被赞誉为一项非凡的学术壮举。","id":"u1_014"},{"unit":1,"type":"word","word":"fundamental","phonetic":"/ˌfʌndəˈmentl/","meaning":"a. 基础的；基本的","example":"Time and space represent **fundamental** dimensions of human experience.","translation":"时间和空间构成了人类经验的基本维度。","id":"u1_015"},{"unit":1,"type":"word","word":"domain","phonetic":"/dəˈmeɪn/","meaning":"n. （知识、活动的）领域，范围，范畴","example":"Cognitive science bridges the **domain** of psychology and that of linguistics.","translation":"认知科学横跨心理学与语言学两大领域。","id":"u1_016"},{"unit":1,"type":"word","word":"temporal","phonetic":"/ˈtempərəl/","meaning":"a. 时间的","example":"Writing direction often influences how people arrange **temporal** sequences.","translation":"书写方向往往会影响人们排列时间顺序的方式。","id":"u1_017"},{"unit":1,"type":"word","word":"shuffle","phonetic":"/ˈʃʌf(ə)l/","meaning":"vt. 把（纸张等）变换位置，打乱次序","example":"The experimenter asked subjects to sort a **shuffled** deck of picture cards.","translation":"实验者要求受试者整理一副被打乱次序的图片卡片。","id":"u1_018"},{"unit":1,"type":"word","word":"proceed","phonetic":"/prəˈsiːd/","meaning":"vi. 行进；前往","example":"In their mental timeline, events **proceed** smoothly from east to west.","translation":"在他们的心理时间线上，事件从东向西依次推进。","id":"u1_019"},{"unit":1,"type":"word","word":"random","phonetic":"/ˈrændəm/","meaning":"a. 随机的；随意的","example":"The prompts were presented in a **random** order to eliminate bias.","translation":"提示语以随机顺序呈现，以消除实验偏差。","id":"u1_020"},{"unit":1,"type":"word","word":"spontaneously","phonetic":"/spɒnˈteɪniəsli/","meaning":"ad. 自然地；自发地","example":"Children **spontaneously** adopted gestures that mirrored their native grammar.","translation":"儿童会自发地采用与母语语法相呼应的手势。","id":"u1_021"},{"unit":1,"type":"word","word":"orientation","phonetic":"/ˌɔːriənˈteɪʃn/","meaning":"n. 方向；目标；定向","example":"Changing a speaker's physical **orientation** altered how they mapped time.","translation":"改变说话者的身体朝向会影响他们对时间的映射方式。","id":"u1_022"},{"unit":1,"type":"word","word":"meddle","phonetic":"/ˈmedl/","meaning":"vi. 管闲事；干涉；干预","example":"Language does not merely describe thought; it actively **meddles** in perception.","translation":"语言不只是描述思维，还会主动介入感知过程。","id":"u1_023"},{"unit":1,"type":"word","word":"perception","phonetic":"/pəˈsepʃn/","meaning":"n. 知觉；感知","example":"Vocabulary boundaries can sharpen our visual **perception** of color shades.","translation":"词汇边界能够敏锐化我们对色差的视觉感知。","id":"u1_024"},{"unit":1,"type":"word","word":"continuum","phonetic":"/kənˈtɪnjuəm/","meaning":"n. （相邻两者相似但起首与末尾截然不同的）连续体","example":"Light wavelengths form a smooth **continuum**, yet languages divide them into categories.","translation":"光波长构成一个平滑的连续体，但语言会将其划分为不同类别。","id":"u1_025"},{"unit":1,"type":"word","word":"discriminate","phonetic":"/dɪˈskrɪmɪneɪt/","meaning":"vt. 区别；辨别；区分","example":"Trained musicians can **discriminate** subtle pitch differences almost instantly.","translation":"受过训练的音乐家几乎能瞬间辨别细微的音高差异。","id":"u1_026"},{"unit":1,"type":"word","word":"obligatory","phonetic":"/əˈblɪɡətri/","meaning":"a. （按法律规定等）必须的，强制的","example":"Marking verb tense is **obligatory** in English, though optional in other tongues.","translation":"在英语中标注动词时态是强制性的，而在某些语言中则是可选的。","id":"u1_027"},{"unit":1,"type":"word","word":"frivolous","phonetic":"/ˈfrɪvələs/","meaning":"a. 无用的；不重要的","example":"What first seemed a **frivolous** grammatical quirk turned out to shape memory.","translation":"起初看似无足轻重的语法特质，结果却会影响记忆。","id":"u1_028"},{"unit":1,"type":"word","word":"fluke","phonetic":"/fluːk/","meaning":"n. 偶然；侥幸；意外","example":"Repeated trials proved that the correlation was no statistical **fluke**.","translation":"重复实验证明，这种相关性并非统计学上的偶然巧合。","id":"u1_029"},{"unit":1,"type":"word","word":"subconscious","phonetic":"/ˌsʌbˈkɒnʃəs/","meaning":"a. 下意识的；潜意识的","example":"Grammatical habits often guide our **subconscious** assumptions about objects.","translation":"语法习惯常常引导我们对事物产生潜意识的联想。","id":"u1_030"},{"unit":1,"type":"word","word":"masculine","phonetic":"/ˈmæskjəlɪn/","meaning":"a. 阳性的","example":"In German, the word for 'bridge' is feminine, whereas 'key' is **masculine**.","translation":"在德语中，“桥”是阴性名词，而“钥匙”则是阳性名词。","id":"u1_031"},{"unit":1,"type":"word","word":"feminine","phonetic":"/ˈfemənɪn/","meaning":"a. 阴性的","example":"Speakers tended to attach gentler adjectives to nouns marked as **feminine**.","translation":"说话者倾向于给标记为阴性的名词搭配更柔和的形容词。","id":"u1_032"},{"unit":1,"type":"word","word":"possessive","phonetic":"/pəˈzesɪv/","meaning":"n. 所有格形容词（或代词等）；物主形容词（或代词等）；属有词","example":"In many European languages, **possessives** must agree with the gender of the noun.","translation":"在许多欧洲语言中，属有词必须在语法性别上与名词保持一致。","id":"u1_033"},{"unit":1,"type":"word","word":"numeral","phonetic":"/ˈnjuːmərəl/","meaning":"n. 数词；数字","example":"Without exact **numerals**, people rely on approximate estimates for large quantities.","translation":"没有精确数词时，人们只能依靠近似估算来判断大数量。","id":"u1_034"},{"unit":1,"type":"word","word":"jagged","phonetic":"/ˈdʒæɡɪd/","meaning":"a. 凹凸不平的；有尖突的；锯齿状的","example":"Participants described the iron key as heavy, **jagged**, and metallic.","translation":"受试者将这把铁钥匙描述为沉重、有尖突且充满金属感的。","id":"u1_035"},{"unit":1,"type":"word","word":"serrated","phonetic":"/səˈreɪtɪd/","meaning":"a. 锯齿状的","example":"The botanist examined the **serrated** edges of the dried leaf under a lens.","translation":"植物学家在放大镜下观察了干叶片的锯齿状边缘。","id":"u1_036"},{"unit":1,"type":"word","word":"whereas","phonetic":"/ˌweərˈæz/","meaning":"conj. （用以比较或对比两个事实）然而，但是，尽管","example":"English emphasizes who caused an accident, **whereas** Spanish often highlights the outcome.","translation":"英语强调事故的肇事者，然而西班牙语往往更突出结果本身。","id":"u1_037"},{"unit":1,"type":"word","word":"intricate","phonetic":"/ˈɪntrɪkət/","meaning":"a. 错综复杂的","example":"Culture and language are bound together in an **intricate** web of mutual influence.","translation":"文化与语言交织在一张错综复杂的相互影响之网中。","id":"u1_038"},{"unit":1,"type":"word","word":"pervasive","phonetic":"/pəˈveɪsɪv/","meaning":"a. 遍布的；充斥各处的；弥漫的","example":"The influence of native syntax is far more **pervasive** than we consciously realize.","translation":"母语句法的影响远比我们有意识察觉到的更为普遍深远。","id":"u1_039"},{"unit":1,"type":"phrase","word":"touch on","phonetic":"—","meaning":"涉及","example":"Her lecture **touched on** how bilingualism reshapes emotional expression.","translation":"她的讲座涉及了双语能力如何重塑情感表达。","id":"u1_040"},{"unit":1,"type":"phrase","word":"weigh in on","phonetic":"—","meaning":"参与讨论；（对···）发表意见","example":"Neuroscientists have recently **weighed in on** this classic philosophical debate.","translation":"神经科学家近来也对这场经典的哲学争论发表了看法。","id":"u1_041"},{"unit":1,"type":"phrase","word":"line up","phonetic":"—","meaning":"对齐；一致","example":"The behavioral results **line up** closely with earlier brain-imaging findings.","translation":"这些行为实验结果与早期的脑成像发现高度一致。","id":"u1_042"},{"unit":2,"type":"word","word":"underpinning","phonetic":"/ˌʌndəˈpɪnɪŋ/","meaning":"n. 基础","example":"Careful observation provides the empirical **underpinning** of both science and art.","translation":"细致的观察为科学与艺术共同奠定了经验基础。","id":"u2_043"},{"unit":2,"type":"word","word":"succinct","phonetic":"/səkˈsɪŋkt/","meaning":"a. 简明的；言简意赅的","example":"Good poetry distills complex emotions into **succinct** and memorable lines.","translation":"优秀的诗歌将复杂的情感凝练为言简意赅、令人难忘的诗句。","id":"u2_044"},{"unit":2,"type":"word","word":"nutshell","phonetic":"/ˈnʌtʃel/","meaning":"n. 坚果壳","example":"In a **nutshell**, the essay argues that imagination drives scientific discovery.","translation":"简而言之，这篇文章主张想象力驱动着科学发现。","id":"u2_045"},{"unit":2,"type":"word","word":"probe","phonetic":"/prəʊb/","meaning":"v. 探究；盘问；追问","example":"Both physicists and poets **probe** the hidden order beneath everyday appearances.","translation":"物理学家和诗人都在探究日常表象之下潜藏的秩序。","id":"u2_046"},{"unit":2,"type":"word","word":"mathematician","phonetic":"/ˌmæθəməˈtɪʃn/","meaning":"n. 数学家","example":"The **mathematician** admired the symmetrical elegance of a well-crafted proof.","translation":"这位数学家赞叹严谨证明中所蕴含的对称之美。","id":"u2_047"},{"unit":2,"type":"word","word":"acknowledge","phonetic":"/əkˈnɒlɪdʒ/","meaning":"vt. 承认（属实）","example":"Few critics **acknowledge** how deeply scientific metaphors enrich modern verse.","translation":"很少有评论家承认科学隐喻在多大程度上丰富了现代诗歌。","id":"u2_048"},{"unit":2,"type":"word","word":"impertinent","phonetic":"/ɪmˈpɜːtɪnənt/","meaning":"a. 不相关的；粗鲁无礼的","example":"The reviewer dismissed the personal anecdote as **impertinent** to the thesis.","translation":"审稿人认为这则个人轶事与论文主旨毫不相干。","id":"u2_049"},{"unit":2,"type":"word","word":"intrinsic","phonetic":"/ɪnˈtrɪnzɪk/","meaning":"a. 固有的；内在的；本身的","example":"Curiosity is an **intrinsic** quality shared by creative minds across disciplines.","translation":"好奇心是各学科富有创造力的头脑所共有的内在品质。","id":"u2_050"},{"unit":2,"type":"word","word":"constantly","phonetic":"/ˈkɒnstəntli/","meaning":"ad. 始终；一直；重复不断地","example":"Scholars must **constantly** revise their models in light of new observations.","translation":"学者们必须根据新的观测结果不断修正自己的模型。","id":"u2_051"},{"unit":2,"type":"word","word":"dedication","phonetic":"/ˌdedɪˈkeɪʃn/","meaning":"n. 奉献；献身","example":"Mastering either verse or physics demands years of quiet **dedication**.","translation":"无论精通诗歌还是物理学，都需要多年沉静的投入与奉献。","id":"u2_052"},{"unit":2,"type":"word","word":"commendable","phonetic":"/kəˈmendəbl/","meaning":"a. 值得赞扬（或嘉许）的","example":"The university made a **commendable** effort to bridge the humanities and sciences.","translation":"这所大学在沟通人文学科与自然科学方面做出了值得赞扬的努力。","id":"u2_053"},{"unit":2,"type":"word","word":"reverence","phonetic":"/ˈrevərəns/","meaning":"n. 尊敬；崇敬","example":"Naturalists often write about the cosmos with a sense of quiet **reverence**.","translation":"博物学家常怀着沉静的崇敬之情书写宇宙。","id":"u2_054"},{"unit":2,"type":"word","word":"uphold","phonetic":"/ʌpˈhəʊld/","meaning":"vt. 支持，维护（正义等）","example":"Academic peer review exists to **uphold** rigor and intellectual honesty.","translation":"学术同行评审的设立旨在维护严谨性与学术诚信。","id":"u2_055"},{"unit":2,"type":"word","word":"unwavering","phonetic":"/ʌnˈweɪvərɪŋ/","meaning":"a. 不动摇的；坚定的；始终如一的","example":"Her **unwavering** pursuit of truth inspired generations of young researchers.","translation":"她对真理坚定不移的追求激励了一代又一代青年研究者。","id":"u2_056"},{"unit":2,"type":"word","word":"commitment","phonetic":"/kəˈmɪtmənt/","meaning":"n. 承诺；许诺；保证","example":"Interdisciplinary research requires a genuine **commitment** to dialogue.","translation":"跨学科研究需要对彼此对话抱有真诚的承诺。","id":"u2_057"},{"unit":2,"type":"word","word":"ultimately","phonetic":"/ˈʌltɪmətli/","meaning":"ad. 最终；最后；终归","example":"Science and literature **ultimately** seek to deepen our understanding of existence.","translation":"科学与文学终归都在寻求深化我们对人类存在的理解。","id":"u2_058"},{"unit":2,"type":"word","word":"endeavor","phonetic":"/ɪnˈdevə(r)/","meaning":"n. （尤指新的或艰苦的）努力，尝试","example":"Translating classical poetry without losing its rhythm is a delicate **endeavor**.","translation":"在不失韵律的前提下翻译古典诗歌是一项精细而艰苦的尝试。","id":"u2_059"},{"unit":2,"type":"word","word":"investigate","phonetic":"/ɪnˈvestɪɡeɪt/","meaning":"vt. 研究；调查","example":"Literary historians **investigate** how scientific revolutions reshape poetic imagery.","translation":"文学史家研究科学革命如何重塑诗歌意象。","id":"u2_060"},{"unit":2,"type":"word","word":"laureate","phonetic":"/ˈlɒriət/","meaning":"n. 获奖者；荣誉获得者","example":"The Nobel **laureate** delivered a moving speech on beauty in equations.","translation":"这位诺贝尔奖得主就公式之美发表了动人的演讲。","id":"u2_061"},{"unit":2,"type":"word","word":"delve","phonetic":"/delv/","meaning":"vi. 探索；探究","example":"The seminar encourages students to **delve** into the history of ideas.","translation":"研讨课鼓励学生深入探究思想史。","id":"u2_062"},{"unit":2,"type":"word","word":"quest","phonetic":"/kwest/","meaning":"n. 探索，寻找，追求（幸福等）","example":"Humanity's **quest** for meaning spans laboratory experiments and lyric poems alike.","translation":"人类对意义的追寻既贯穿于实验室探索，也体现在抒情诗篇之中。","id":"u2_063"},{"unit":2,"type":"word","word":"ambit","phonetic":"/ˈæmbɪt/","meaning":"n. （权力、影响的）范围","example":"Questions of ethics fall squarely within the **ambit** of public science.","translation":"伦理问题完全属于公共科学的讨论范围。","id":"u2_064"},{"unit":2,"type":"word","word":"explicate","phonetic":"/ˈeksplɪkeɪt/","meaning":"vt. 详细解释；详细分析","example":"The commentary attempts to **explicate** the poem's subtle astronomical allusions.","translation":"这篇评注试图详细阐释诗中微妙的天文学典故。","id":"u2_065"},{"unit":2,"type":"word","word":"enact","phonetic":"/ɪˈnækt/","meaning":"vt. 实施；展现","example":"A carefully structured stanza can **enact** the very tension it describes.","translation":"结构精巧的诗节能够直接展现出它所描写的张力。","id":"u2_066"},{"unit":2,"type":"word","word":"portray","phonetic":"/pɔːˈtreɪ/","meaning":"vt. 描绘；描述","example":"Romantic writers often **portray** nature as a living mirror of the human soul.","translation":"浪漫主义作家常将自然描绘为映照人类心灵的鲜活镜子。","id":"u2_067"},{"unit":2,"type":"word","word":"galaxy","phonetic":"/ˈɡæləksi/","meaning":"n. 星系","example":"Modern telescopes reveal billions of stars swirling within a single **galaxy**.","translation":"现代望远镜揭示了单个星系中旋转着的数十亿颗恒星。","id":"u2_068"},{"unit":2,"type":"word","word":"purview","phonetic":"/ˈpɜːvjuː/","meaning":"n. （工作或活动的）范围","example":"Aesthetic judgment was once thought to lie outside the **purview** of neuroscience.","translation":"审美判断曾被认为处于神经科学的研究范围之外。","id":"u2_069"},{"unit":2,"type":"word","word":"symphony","phonetic":"/ˈsɪmfəni/","meaning":"n. 交响乐；交响曲","example":"The essay compares the interplay of natural laws to a grand **symphony**.","translation":"这篇文章将自然法则的相互作用比作一部宏大的交响曲。","id":"u2_070"},{"unit":2,"type":"word","word":"sculpture","phonetic":"/ˈskʌlptʃə(r)/","meaning":"n. 雕像；雕塑品；雕刻品","example":"Like marble **sculpture**, concise prose relies on cutting away what is unnecessary.","translation":"如同大理石雕塑，精炼的散文也依赖剔除多余之处。","id":"u2_071"},{"unit":2,"type":"word","word":"evolutionary","phonetic":"/ˌiːvəˈluːʃənri/","meaning":"a. 进化的","example":"Biologists study the **evolutionary** roots of rhythm and storytelling in humans.","translation":"生物学家研究人类节奏感与叙事能力的进化根源。","id":"u2_072"},{"unit":2,"type":"word","word":"confirmation","phonetic":"/ˌkɒnfəˈmeɪʃn/","meaning":"n. 证实；确认书；证明书","example":"Independent experiments offered strong **confirmation** of the bold prediction.","translation":"独立实验为这一大胆预测提供了有力证实。","id":"u2_073"},{"unit":2,"type":"word","word":"contingency","phonetic":"/kənˈtɪndʒənsi/","meaning":"n. 可能发生的事；偶发（或不测、意外）事件","example":"Historical narratives must account for both necessity and sheer **contingency**.","translation":"历史叙事既要考量必然性，也必须顾及纯粹的偶然事件。","id":"u2_074"},{"unit":2,"type":"word","word":"assure","phonetic":"/əˈʃʊə(r)/","meaning":"vt. 确保；使确定","example":"Rigorous methodology alone cannot **assure** breakthrough insights without creativity.","translation":"若缺乏创造力，单靠严谨的方法论并不能确保产生突破性洞见。","id":"u2_075"},{"unit":2,"type":"word","word":"minutiae","phonetic":"/maɪˈnjuːʃiiː/","meaning":"n. 微小的细节","example":"Great poets attend closely to the **minutiae** of light, sound, and gesture.","translation":"伟大的诗人会密切关注光影、声响与神态等细微之处。","id":"u2_076"},{"unit":2,"type":"word","word":"trillion","phonetic":"/ˈtrɪljən/","meaning":"num. 大量；无数","example":"A single drop of seawater contains **trillions** of microscopic organisms.","translation":"一滴海水中就包含着数以万亿计的微小生物。","id":"u2_077"},{"unit":2,"type":"word","word":"scribe","phonetic":"/skraɪb/","meaning":"n. 抄写员；作者","example":"Medieval **scribes** preserved classical texts by copying them painstakingly by hand.","translation":"中世纪的抄写员通过一丝不苟地手抄，保存了大量古典文献。","id":"u2_078"},{"unit":2,"type":"word","word":"unravel","phonetic":"/ʌnˈrævl/","meaning":"vt. 阐释；说明；澄清","example":"Close reading helps students **unravel** the layered meanings of a dense poem.","translation":"文本细读有助于学生理清晦涩诗篇中的多层含义。","id":"u2_079"},{"unit":2,"type":"word","word":"dimension","phonetic":"/daɪˈmenʃn/","meaning":"n. 方面","example":"Metaphor adds an emotional **dimension** that raw data rarely conveys.","translation":"隐喻增添了原始数据难以传达的情感维度。","id":"u2_080"},{"unit":2,"type":"word","word":"tapestry","phonetic":"/ˈtæpəstri/","meaning":"n. 丰富多彩的画面；挂毯；织锦；绣帷","example":"Human knowledge forms a rich **tapestry** woven from reason and imagination.","translation":"人类知识构成了一幅由理性与想象力共同织就的绚丽画卷。","id":"u2_081"},{"unit":2,"type":"phrase","word":"subject sb. / sth. to sth.","phonetic":"—","meaning":"（尤指长期）使遭受，使经历，使蒙受","example":"Scientists **subject** every promising hypothesis **to** relentless experimental scrutiny.","translation":"科学家会将每一个有前景的假设都置于严苛的实验检验之下。","id":"u2_082"},{"unit":2,"type":"phrase","word":"bid sb. (to) do sth.","phonetic":"—","meaning":"告诉某人做某事；吩咐","example":"The opening lines **bid** the reader **to** pause and listen to the silence.","translation":"开篇诗句引导读者驻足聆听寂静之声。","id":"u2_083"},{"unit":3,"type":"word","word":"rink","phonetic":"/rɪŋk/","meaning":"n. 溜冰场；溜冰馆","example":"Plans to redevelop the historic ice **rink** ignited fierce public debate.","translation":"改建这座历史悠久溜冰场的计划引发了激烈的公众争论。","id":"u3_084"},{"unit":3,"type":"word","word":"luminous","phonetic":"/ˈluːmɪnəs/","meaning":"a. 发光的；发亮的","example":"At dusk, the cathedral facade glows with a **luminous** golden hue.","translation":"黄昏时分，大教堂的外立面泛着璀璨发光的金色光泽。","id":"u3_085"},{"unit":3,"type":"word","word":"architectural","phonetic":"/ˌɑːkɪˈtektʃərəl/","meaning":"a. 建筑学的；建筑方面的","example":"Preservationists documented the district's unique **architectural** heritage.","translation":"保护人士记录了该街区独特的建筑遗产。","id":"u3_086"},{"unit":3,"type":"word","word":"immaculate","phonetic":"/ɪˈmækjələt/","meaning":"a. 特别整洁的","example":"Despite heavy foot traffic, the restored courtyard remains **immaculate**.","translation":"尽管游人如织，修复后的庭院依然保持着一尘不染的整洁。","id":"u3_087"},{"unit":3,"type":"word","word":"high-rise","phonetic":"/ˈhaɪ raɪz/","meaning":"a. （建筑物）高层的","example":"A proposed **high-rise** tower threatened to disrupt the city's historic skyline.","translation":"一座拟建的高层大厦可能会破坏这座城市的历史天际线。","id":"u3_088"},{"unit":3,"type":"word","word":"complex","phonetic":"/ˈkɒmpleks/","meaning":"n. （类型相似的）建筑群","example":"The ancient temple **complex** attracts millions of visitors every year.","translation":"这座古老的寺庙建筑群每年吸引数百万游客。","id":"u3_089"},{"unit":3,"type":"word","word":"obstruction","phonetic":"/əbˈstrʌkʃn/","meaning":"n. 堵塞（物）；阻挡（物）","example":"Urban planners argued that the new hotel would create a visual **obstruction**.","translation":"城市规划师认为，新建酒店将造成视觉上的遮挡。","id":"u3_090"},{"unit":3,"type":"word","word":"stakeholder","phonetic":"/ˈsteɪkhəʊldə(r)/","meaning":"n. （某组织、工程、体系等的）参与人，参与方；有权益关系者","example":"Effective conservation requires consulting local residents and other key **stakeholders**.","translation":"有效的保护工作需要征询当地居民及其他重要利益相关方的意见。","id":"u3_091"},{"unit":3,"type":"word","word":"strenuously","phonetic":"/ˈstrenjuəsli/","meaning":"ad. 奋力地","example":"Heritage experts **strenuously** opposed loosening height limits near the monument.","translation":"遗产保护专家坚决反对放宽古迹周边的建筑限高。","id":"u3_092"},{"unit":3,"type":"word","word":"decree","phonetic":"/dɪˈkriː/","meaning":"vt. 裁定；判决；颁布","example":"The international committee **decreed** that the site be placed on the danger list.","translation":"国际委员会裁定将该遗址列入濒危名录。","id":"u3_093"},{"unit":3,"type":"word","word":"landmark","phonetic":"/ˈlændmɑːk/","meaning":"n. 地标（有助于识别所处地点的大建筑物）","example":"The stone bridge has served as a beloved civic **landmark** for three centuries.","translation":"三个世纪以来，这座石桥一直是深受市民喜爱的城市地标。","id":"u3_094"},{"unit":3,"type":"word","word":"permanently","phonetic":"/ˈpɜːmənəntli/","meaning":"ad. 永久地","example":"Unchecked coastal erosion could **permanently** erase fragile archaeological remains.","translation":"若不加遏制，海岸侵蚀可能会永久抹去脆弱的考古遗迹。","id":"u3_095"},{"unit":3,"type":"word","word":"ratify","phonetic":"/ˈrætɪfaɪ/","meaning":"vt. 正式批准；使正式生效","example":"Over 190 nations have **ratified** the convention protecting global cultural heritage.","translation":"已有 190 多个国家正式批准了保护全球文化遗产的公约。","id":"u3_096"},{"unit":3,"type":"word","word":"looting","phonetic":"/ˈluːtɪŋ/","meaning":"n. （暴乱、火灾等后的）打劫，抢劫，劫掠","example":"Armed conflict often exposes unprotected museums to systematic **looting**.","translation":"武装冲突常常使缺乏保护的博物馆面临系统性的劫掠。","id":"u3_097"},{"unit":3,"type":"word","word":"inherently","phonetic":"/ɪnˈherəntli/","meaning":"ad. 内在地；固有地","example":"Balancing heritage preservation with urban growth is **inherently** challenging.","translation":"在遗产保护与城市发展之间取得平衡本质上充满挑战。","id":"u3_098"},{"unit":3,"type":"word","word":"fraught","phonetic":"/frɔːt/","meaning":"a. 焦虑的；忧虑的；担心的","example":"Negotiations over the redevelopment project grew increasingly **fraught**.","translation":"围绕这一改造项目的谈判变得愈发紧张焦虑。","id":"u3_099"},{"unit":3,"type":"word","word":"proposition","phonetic":"/ˌprɒpəˈzɪʃ(ə)n/","meaning":"n. 欲做的事；待处理的问题、任务","example":"Restoring a sinking lagoon city is a costly and complex **proposition**.","translation":"修复一座正在下沉的潟湖城市是一项耗资巨大且极其复杂的任务。","id":"u3_100"},{"unit":3,"type":"word","word":"inception","phonetic":"/ɪnˈsepʃ(ə)n/","meaning":"n. （机构、组织等的）开端，创始","example":"Since its **inception** in 1972, the heritage list has expanded dramatically.","translation":"自 1972 年创立以来，世界遗产名录的规模大幅扩大。","id":"u3_101"},{"unit":3,"type":"word","word":"emblematic","phonetic":"/ˌembləˈmætɪk/","meaning":"a. 标志的；象征（性）的","example":"The debate became **emblematic** of a wider clash between tourism and conservation.","translation":"这场争论成为旅游业与遗产保护之间更广泛冲突的典型象征。","id":"u3_102"},{"unit":3,"type":"word","word":"designation","phonetic":"/ˌdezɪɡˈneɪʃn/","meaning":"n. 名称；头衔","example":"Winning World Heritage **designation** can transform a quiet town overnight.","translation":"获得世界遗产头衔能让一座宁静的小镇在一夜之间发生巨变。","id":"u3_103"},{"unit":3,"type":"word","word":"deluge","phonetic":"/ˈdeljuːdʒ/","meaning":"n. 涌现的事物；蜂拥而至的事物","example":"Historic alleys struggled to cope with a sudden **deluge** of tour buses.","translation":"古老的街巷难以承受蜂拥而至的旅游大巴。","id":"u3_104"},{"unit":3,"type":"word","word":"somnolent","phonetic":"/ˈsɒmnələnt/","meaning":"a. 安谧的；瞌睡的；困倦的","example":"What was once a **somnolent** fishing port is now a bustling tourist hub.","translation":"这里曾经是一座安谧的渔港，如今已成为熙熙攘攘的旅游中心。","id":"u3_105"},{"unit":3,"type":"word","word":"locale","phonetic":"/ləʊˈkɑːl/","meaning":"n. 发生地点；现场","example":"Global publicity drew travelers to every newly listed **locale**.","translation":"全球性的宣传吸引了大批游客前往每一个新入选的地点。","id":"u3_106"},{"unit":3,"type":"word","word":"accessible","phonetic":"/əkˈsesəbl/","meaning":"a. 可到达的；可使用的；可见到的","example":"New highways made the mountain ruins easily **accessible** to day-trippers.","translation":"新修的公路让这座山区遗迹对一日游旅客来说变得轻而易举可达。","id":"u3_107"},{"unit":3,"type":"word","word":"inscribe","phonetic":"/ɪnˈskraɪb/","meaning":"vt. 列入清单或登记册","example":"UNESCO voted to **inscribe** the medieval trading port on its official list.","translation":"联合国教科文组织投票决定将这座中世纪贸易港列入官方名录。","id":"u3_108"},{"unit":3,"type":"word","word":"staggering","phonetic":"/ˈstæɡərɪŋ/","meaning":"a. 令人难以相信的","example":"The city welcomed a **staggering** twenty million visitors in a single year.","translation":"这座城市在一年之内接待了令人难以置信的 2000 万名游客。","id":"u3_109"},{"unit":3,"type":"word","word":"sustain","phonetic":"/səˈsteɪn/","meaning":"vt. 维持（生命、生存）；使稳定持续","example":"Local ecosystems can no longer **sustain** such intensive commercial pressure.","translation":"当地生态系统已无法继续承受如此高强度的商业压力。","id":"u3_110"},{"unit":3,"type":"word","word":"concede","phonetic":"/kənˈsiːd/","meaning":"v. 承认（某事属实、合乎逻辑等）","example":"Even supporters **concede** that international listing carries no legal enforcement power.","translation":"即便是支持者也承认，入选国际名录本身并不具备法律强制执行力。","id":"u3_111"},{"unit":3,"type":"word","word":"imperil","phonetic":"/ɪmˈperəl/","meaning":"vt. 使陷于危险；危及","example":"Rising sea temperatures seriously **imperil** fragile coral reefs.","translation":"不断上升的海水温度严重危及脆弱的珊瑚礁。","id":"u3_112"},{"unit":3,"type":"word","word":"stability","phonetic":"/stəˈbɪləti/","meaning":"n. 稳定（性）；稳固（性）","example":"Heavy vibration from nearby traffic undermined the structural **stability** of the wall.","translation":"附近交通带来的剧烈震动削弱了城墙的结构稳固性。","id":"u3_113"},{"unit":3,"type":"word","word":"insulate","phonetic":"/ˈɪnsjuleɪt/","meaning":"vt. 使免除（不愉快的经历）；使免受（不良影响）；隔离","example":"Honorary status alone cannot **insulate** ancient monuments from political turmoil.","translation":"单靠荣誉头衔无法使古老遗迹免受政治动荡的波及。","id":"u3_114"},{"unit":3,"type":"word","word":"malevolent","phonetic":"/məˈlevələnt/","meaning":"a. 有恶意的；恶毒的","example":"Deliberate destruction of cultural sites is often driven by **malevolent** motives.","translation":"蓄意破坏文化遗址的行为往往出于恶意的动机。","id":"u3_115"},{"unit":3,"type":"word","word":"belligerence","phonetic":"/bəˈlɪdʒərəns/","meaning":"n. 好斗；好战","example":"Regional **belligerence** has left several historic citadels in ruins.","translation":"地区性的好战冲突已使多座历史城堡化为废墟。","id":"u3_116"},{"unit":3,"type":"word","word":"biodiversity","phonetic":"/ˌbaɪəʊdaɪˈvɜːsəti/","meaning":"n. 生物多样性","example":"Protected wetlands play a vital role in safeguarding regional **biodiversity**.","translation":"受保护的湿地在守护区域生物多样性方面发挥着至关重要的作用。","id":"u3_117"},{"unit":3,"type":"word","word":"hotspot","phonetic":"/ˈhɒtspɒt/","meaning":"n. 热点；热闹场所","example":"The island has become both a biodiversity **hotspot** and a major tourist destination.","translation":"这座岛屿既是生物多样性热点区，也是重要的旅游胜地。","id":"u3_118"},{"unit":3,"type":"word","word":"archaeological","phonetic":"/ˌɑːkiəˈlɒdʒɪk(ə)l/","meaning":"a. 考古学的；考古的","example":"Recent **archaeological** excavations uncovered pottery dating back three millennia.","translation":"近期的考古发掘出土了距今三千年的陶器。","id":"u3_119"},{"unit":3,"type":"word","word":"sprawling","phonetic":"/ˈsprɔːlɪŋ/","meaning":"a. 蔓延的；杂乱无序伸展的","example":"The **sprawling** adobe citadel once housed tens of thousands of inhabitants.","translation":"这座绵延铺展的土坯古城曾居住着数万名居民。","id":"u3_120"},{"unit":3,"type":"word","word":"earthen","phonetic":"/ˈɜːθn/","meaning":"a. （地面或墙）泥土做的，土制的","example":"Torrential rain poses a constant threat to the site's **earthen** walls.","translation":"暴雨对遗址的泥土城墙构成了持续威胁。","id":"u3_121"},{"unit":3,"type":"word","word":"intense","phonetic":"/ɪnˈtens/","meaning":"a. 很大的；十分强烈的","example":"Climate change has brought more **intense** storms to coastal heritage zones.","translation":"气候变化给沿海遗产区带来了更为强烈的风暴。","id":"u3_122"},{"unit":3,"type":"word","word":"precipitation","phonetic":"/prɪˌsɪpɪˈteɪʃn/","meaning":"n. 降水；降水量","example":"Unusually heavy **precipitation** accelerated the decay of the mud-brick roofs.","translation":"异常充沛的降水加速了泥砖屋顶的风化损毁。","id":"u3_123"},{"unit":3,"type":"word","word":"ecosystem","phonetic":"/ˈiːkəʊsɪstəm/","meaning":"n. 生态系统","example":"Polluted runoff can destabilize an entire marine **ecosystem**.","translation":"受污染的地表径流会破坏整个海洋生态系统的稳定。","id":"u3_124"},{"unit":3,"type":"word","word":"defer","phonetic":"/dɪˈfɜː(r)/","meaning":"vt. 推迟；延缓","example":"Faced with diplomatic pressure, the panel chose to **defer** its final ruling.","translation":"面对外交压力，专家小组决定推迟最终裁决。","id":"u3_125"},{"unit":3,"type":"word","word":"lagoon","phonetic":"/ləˈɡuːn/","meaning":"n. 潟湖；环礁湖","example":"Massive cruise ships stir up sediment across the shallow **lagoon**.","translation":"巨型邮轮搅动了浅水潟湖底部的沉积物。","id":"u3_126"},{"unit":3,"type":"word","word":"beset","phonetic":"/bɪˈset/","meaning":"vt. 困扰；威胁","example":"Overcrowding and rising tides simultaneously **beset** the historic canal city.","translation":"过度拥挤与不断上涨的潮水同时困扰着这座历史运河城市。","id":"u3_127"},{"unit":3,"type":"word","word":"stupefying","phonetic":"/ˈstjuːpɪfaɪɪŋ/","meaning":"a. 骇人的；令人震惊的","example":"The **stupefying** scale of modern cruise tourism overwhelmed local streets.","translation":"现代邮轮旅游业令人震惊的规模让当地街道不堪重负。","id":"u3_128"},{"unit":3,"type":"word","word":"exacerbate","phonetic":"/ɪɡˈzæsəbeɪt/","meaning":"vt. 使恶化；使加剧；使加重","example":"Short-term rentals **exacerbate** housing shortages for longtime residents.","translation":"短租民宿加剧了当地老居民的住房短缺问题。","id":"u3_129"},{"unit":3,"type":"word","word":"avalanche","phonetic":"/ˈævəlɑːnʃ/","meaning":"n. 蜂拥而至的某物","example":"Each summer brings an **avalanche** of day-trippers into the old quarter.","translation":"每年夏天，老城区都会迎来蜂拥而至的一日游人群。","id":"u3_130"},{"unit":3,"type":"word","word":"inconclusive","phonetic":"/ˌɪnkənˈkluːsɪv/","meaning":"a. 非决定性的；无定论的；不确定的","example":"Studies on whether heritage listing boosts long-term conservation remain **inconclusive**.","translation":"关于列入遗产名录能否促进长期保护的研究目前尚无定论。","id":"u3_131"},{"unit":3,"type":"word","word":"relevant","phonetic":"/ˈreləvənt/","meaning":"a. 重要的；有价值的","example":"To stay **relevant**, heritage bodies must adapt to climate and urban pressures.","translation":"为了保持自身价值，遗产保护机构必须适应气候与城市化压力。","id":"u3_132"},{"unit":3,"type":"word","word":"espouse","phonetic":"/ɪˈspaʊz/","meaning":"vt. 支持，拥护，赞成（信仰、政策等）","example":"Many urban scholars **espouse** sustainable tourism caps for fragile cities.","translation":"许多城市学者赞成为脆弱的历史名城设定可持续的游客上限。","id":"u3_133"},{"unit":3,"type":"word","word":"focal","phonetic":"/ˈfəʊkl/","meaning":"a. 中心的；很重要的","example":"Community stewardship has become the **focal** point of modern preservation.","translation":"社区自主守护已成为当代遗产保护的核心焦点。","id":"u3_134"},{"unit":3,"type":"phrase","word":"at one's disposal","phonetic":"—","meaning":"任···处理；供···支配","example":"The conservation agency has limited funds **at its disposal**.","translation":"该保护机构可供支配的资金十分有限。","id":"u3_135"},{"unit":3,"type":"phrase","word":"factor … into","phonetic":"—","meaning":"把···因素考虑进去","example":"City officials must **factor** climate risks **into** every preservation blueprint.","translation":"城市官员必须把气候风险考虑进每一份保护蓝图之中。","id":"u3_136"},{"unit":4,"type":"word","word":"icon","phonetic":"/ˈaɪkɒn/","meaning":"n. 象征物；图标","example":"Across cultures, the butterfly has endured as an **icon** of renewal and fragility.","translation":"在不同文化中，蝴蝶一直被视为重生与脆弱的象征。","id":"u4_137"},{"unit":4,"type":"word","word":"synonymous","phonetic":"/sɪˈnɒnɪməs/","meaning":"a. 等同于···的；与···密切联系的","example":"In classical art, winged insects became **synonymous** with the fleeting human soul.","translation":"在古典艺术中，带翼昆虫逐渐成为转瞬即逝的人类灵魂的代名词。","id":"u4_138"},{"unit":4,"type":"word","word":"unify","phonetic":"/ˈjuːnɪfaɪ/","meaning":"vt. 联合；统一","example":"A recurring visual motif helps **unify** works from vastly different eras.","translation":"反复出现的视觉母题有助于将不同时代的作品统一起来。","id":"u4_139"},{"unit":4,"type":"word","word":"disparate","phonetic":"/ˈdɪspərət/","meaning":"a. 迥然不同的","example":"The exhibition brings together **disparate** traditions of Eastern and Western painting.","translation":"这场展览汇集了东西方迥然不同的绘画传统。","id":"u4_140"},{"unit":4,"type":"word","word":"bestow","phonetic":"/bɪˈstəʊ/","meaning":"vt. 给予；授予","example":"Ancient myths **bestow** deep philosophical significance upon the smallest creatures.","translation":"古老神话赋予了最微小的生灵深邃的哲学意义。","id":"u4_141"},{"unit":4,"type":"word","word":"hypersensitive","phonetic":"/ˌhaɪpəˈsensətɪv/","meaning":"a. 非常敏感的","example":"Because butterflies are **hypersensitive** to habitat loss, they serve as ecological indicators.","translation":"由于蝴蝶对栖息地丧失极为敏感，它们常被视为生态指标。","id":"u4_142"},{"unit":4,"type":"word","word":"exquisite","phonetic":"/ɪkˈskwɪzɪt/","meaning":"a. 精美的；精致的","example":"Dutch still-life masters painted flowers and insects with **exquisite** precision.","translation":"荷兰静物画大师以精致入微的笔触描绘花卉与昆虫。","id":"u4_143"},{"unit":4,"type":"word","word":"monarch butterfly","phonetic":"/ˈmɒnək ˈbʌtəflaɪ/","meaning":"n. 帝王蝶","example":"Every autumn, the **monarch butterfly** undertakes an astonishing continental migration.","translation":"每年秋天，帝王蝶都会开启一场令人惊叹的跨大陆迁徙。","id":"u4_144"},{"unit":4,"type":"word","word":"alteration","phonetic":"/ˌɔːltəˈreɪʃn/","meaning":"n. 改变；变化","example":"Even minor climate **alterations** can disrupt seasonal migration corridors.","translation":"即便是微小的气候变化也会打乱季节性迁徙通道。","id":"u4_145"},{"unit":4,"type":"word","word":"clime","phonetic":"/klaɪm/","meaning":"n. （具有某种气候的）地区；气候带","example":"Migratory species travel thousands of miles in search of warmer **climes**.","translation":"迁徙物种跋涉数千英里，只为寻找更温暖的气候带。","id":"u4_146"},{"unit":4,"type":"word","word":"precariousness","phonetic":"/prɪˈkeəriəsnəs/","meaning":"n. 不稳定的状态；不稳定性","example":"Still-life paintings quietly remind viewers of the **precariousness** of earthly beauty.","translation":"静物画静静提醒观者世间之美的不稳定性。","id":"u4_147"},{"unit":4,"type":"word","word":"dainty","phonetic":"/ˈdeɪnti/","meaning":"a. 小巧的；精致的","example":"The artist captured the **dainty** veins of the insect's translucent wings.","translation":"艺术家捕捉到了昆虫半透明翅膀上精致纤细的脉络。","id":"u4_148"},{"unit":4,"type":"word","word":"skittish","phonetic":"/ˈskɪtɪʃ/","meaning":"a. 易受惊的；反复无常的","example":"A **skittish** creature darts away at the faintest shadow.","translation":"这只易受惊的小生灵一见微弱阴影便疾飞而去。","id":"u4_149"},{"unit":4,"type":"word","word":"metamorphose","phonetic":"/ˌmetəˈmɔːfəʊz/","meaning":"vi. 彻底改变；发生质变","example":"Inside the cocoon, a humble larva **metamorphoses** into a winged adult.","translation":"在茧中，不起眼的幼虫会发生质变，化作展翅的成虫。","id":"u4_150"},{"unit":4,"type":"word","word":"caterpillar","phonetic":"/ˈkætəpɪlə(r)/","meaning":"n. 毛虫（蝴蝶或蛾的幼虫）","example":"The transformation from **caterpillar** to butterfly inspired countless literary metaphors.","translation":"从毛虫到蝴蝶的蜕变激发了无数文学隐喻。","id":"u4_151"},{"unit":4,"type":"word","word":"flit","phonetic":"/flɪt/","meaning":"vi. 轻快地行进；掠过","example":"Bright wings **flitted** effortlessly from blossom to blossom in the sunlit garden.","translation":"色彩斑斓的翅膀在阳光洒满的花园里轻快地掠过一朵又一朵花。","id":"u4_152"},{"unit":4,"type":"word","word":"flutter","phonetic":"/ˈflʌtə(r)/","meaning":"v. （鸟或昆虫）拍（翅），鼓（翼）","example":"The insect **fluttered** briefly above the painted vase before vanishing.","translation":"那只昆虫在彩绘花瓶上方短暂停留、轻拍双翅后便消失了。","id":"u4_153"},{"unit":4,"type":"word","word":"instability","phonetic":"/ˌɪnstəˈbɪləti/","meaning":"n. 不稳定（性）","example":"Modern installations often mirror the ecological **instability** of our era.","translation":"当代装置艺术常常映照出我们这个时代的生态不稳定性。","id":"u4_154"},{"unit":4,"type":"word","word":"subservient","phonetic":"/səbˈsɜːviənt/","meaning":"a. 次要的；从属的","example":"Nature was no longer treated as **subservient** to human ambition in his later canvases.","translation":"在他晚期的画作中，自然不再被视为从属于人类野心的存在。","id":"u4_155"},{"unit":4,"type":"word","word":"flip","phonetic":"/flɪp/","meaning":"v. （使）快速翻转；（使）迅速翻动","example":"The artist deliberately **flipped** traditional symbols of life into emblems of mortality.","translation":"艺术家刻意将传统的生命象征反转为死亡的徽记。","id":"u4_156"},{"unit":4,"type":"word","word":"insubstantial","phonetic":"/ˌɪnsəbˈstænʃl/","meaning":"a. 不坚实的；虚幻的","example":"Fame and fortune are portrayed as **insubstantial** illusions that fade like mist.","translation":"名利被描绘成如薄雾般消散的虚幻泡影。","id":"u4_157"},{"unit":4,"type":"word","word":"flittering","phonetic":"/ˈflɪtərɪŋ/","meaning":"a. 快速飞动的","example":"The brushwork conveys the **flittering** energy of insects caught in midday light.","translation":"这组笔触传达出正午阳光下昆虫快速飞动的生机。","id":"u4_158"},{"unit":4,"type":"word","word":"strikingly","phonetic":"/ˈstraɪkɪŋli/","meaning":"ad. 引人注目地；异乎寻常地","example":"Her **strikingly** vivid compositions drew praise from art historians worldwide.","translation":"她极其鲜明生动的构图赢得了全球艺术史学家的赞誉。","id":"u4_159"},{"unit":4,"type":"word","word":"treatise","phonetic":"/ˈtriːtɪs/","meaning":"n. 专著；专题论文","example":"The philosopher's **treatise** on natural history remained influential for centuries.","translation":"这位哲学家关于自然史的专著在数个世纪里一直影响深远。","id":"u4_160"},{"unit":4,"type":"word","word":"cocoon","phonetic":"/kəˈkuːn/","meaning":"n. 茧","example":"Emerging from a silken **cocoon** became a classic symbol of spiritual awakening.","translation":"破茧而出成为了精神觉醒的经典象征。","id":"u4_161"},{"unit":4,"type":"word","word":"corpse","phonetic":"/kɔːps/","meaning":"n. 死尸；尸体","example":"Renaissance allegories contrasted blooming roses with skulls and decaying **corpses**.","translation":"文艺复兴时期的寓言画常将盛开的玫瑰与骷髅、腐朽的躯壳形成对照。","id":"u4_162"},{"unit":4,"type":"word","word":"materialistic","phonetic":"/məˌtɪəriəˈlɪstɪk/","meaning":"a. 实利主义的；物质主义的","example":"Such artworks subtly critique a **materialistic** culture obsessed with possessions.","translation":"这类艺术作品含蓄地批判了沉迷于物质占有的实利主义文化。","id":"u4_163"},{"unit":4,"type":"word","word":"red admiral","phonetic":"/red ˈædmərəl/","meaning":"n. 赤蛱蝶","example":"A single **red admiral** perches near the edge of the seventeenth-century still life.","translation":"一只赤蛱蝶停驻在这幅十七世纪静物画的边缘。","id":"u4_164"},{"unit":4,"type":"word","word":"accrue","phonetic":"/əˈkruː/","meaning":"v. 积累；（使）增长","example":"Over time, familiar symbols **accrue** layers of political and ecological meaning.","translation":"随着时间推移，人们熟知的象征物会不断积累政治与生态层面的新含义。","id":"u4_165"},{"unit":4,"type":"word","word":"spectacular","phonetic":"/spekˈtækjələ(r)/","meaning":"a. 令人惊叹的；壮观的","example":"The gallery's stained-glass ceiling created a **spectacular** play of color.","translation":"画廊的彩色玻璃穹顶营造出令人惊叹的色彩光影。","id":"u4_166"},{"unit":4,"type":"word","word":"transience","phonetic":"/ˈtrænziəns/","meaning":"n. 短暂；转瞬即逝","example":"Cut flowers and delicate insects together evoke the **transience** of youth.","translation":"折枝花卉与娇弱昆虫共同唤起人们对青春短暂的感慨。","id":"u4_167"},{"unit":4,"type":"word","word":"symbolism","phonetic":"/ˈsɪmbəlɪzəm/","meaning":"n. 象征意义","example":"Viewers unfamiliar with the era's **symbolism** may overlook the painting's warning.","translation":"不熟悉那个时代象征意义的观者，可能会忽略画中暗含的警示。","id":"u4_168"},{"unit":4,"type":"word","word":"mutate","phonetic":"/mjuːˈteɪt/","meaning":"vi. 转变；转换","example":"Artistic motifs **mutate** as each generation reinterprets them for its own anxieties.","translation":"随着每一代人结合自身焦虑重新阐释，艺术母题也在不断演变。","id":"u4_169"},{"unit":4,"type":"word","word":"disperse","phonetic":"/dɪˈspɜːs/","meaning":"v. （使）分散；散开","example":"Pollinators **disperse** across meadows as spring temperatures rise.","translation":"随着春季气温回升，传粉昆虫分散到整片草地上。","id":"u4_170"},{"unit":4,"type":"word","word":"asymmetrically","phonetic":"/ˌeɪsɪˈmetrɪkli/","meaning":"ad. 不对称地；不匀称地","example":"The fragments were arranged **asymmetrically** to create visual tension.","translation":"这些碎片以不对称的方式排列，以营造视觉张力。","id":"u4_171"},{"unit":4,"type":"word","word":"canvas","phonetic":"/ˈkænvəs/","meaning":"n. （帆布）画布","example":"Layers of translucent oil paint give the **canvas** an eerie depth.","translation":"层层半透明的油画颜料赋予了画布一种奇异的纵深感。","id":"u4_172"},{"unit":4,"type":"word","word":"despise","phonetic":"/dɪˈspaɪz/","meaning":"vt. 鄙视；看不起","example":"Some avant-garde painters **despised** rigid academic rules of beauty.","translation":"一些先锋派画家鄙视僵化刻板的学院派审美规范。","id":"u4_173"},{"unit":4,"type":"word","word":"massacre","phonetic":"/ˈmæsəkə(r)/","meaning":"n. 大屠杀；残杀","example":"Critics condemned the installation as a gratuitous **massacre** of live specimens.","translation":"批评者谴责这件装置作品是对活体标本毫无必要的残杀。","id":"u4_174"},{"unit":4,"type":"word","word":"oeuvre","phonetic":"/ˈɜːvrə/","meaning":"n. （艺术家的）全部作品","example":"Mortality remains a central obsession throughout the sculptor's **oeuvre**.","translation":"死亡主题贯穿了这位雕塑家的全部作品。","id":"u4_175"},{"unit":4,"type":"word","word":"harbinger","phonetic":"/ˈhɑːbɪndʒə(r)/","meaning":"n. （常指坏的）预兆，兆头","example":"Declining insect populations are widely viewed as a **harbinger** of ecological crisis.","translation":"昆虫数量的锐减被普遍视为生态危机的不祥预兆。","id":"u4_176"},{"unit":4,"type":"word","word":"contemporary","phonetic":"/kənˈtemp(ə)rəri/","meaning":"a. 当代的","example":"**Contemporary** artists increasingly confront environmental collapse in their exhibitions.","translation":"当代艺术家越来越多地在展览中直面环境崩溃的议题。","id":"u4_177"},{"unit":4,"type":"word","word":"culminating","phonetic":"/ˈkʌlmɪneɪtɪŋ/","meaning":"a. （达到）顶峰的","example":"The room-sized mandala served as the **culminating** piece of the retrospective.","translation":"这幅房间大小的曼陀罗作品成为了此次回顾展的压轴巅峰之作。","id":"u4_178"},{"unit":4,"type":"word","word":"deploy","phonetic":"/dɪˈplɔɪ/","meaning":"vt. 有效地利用；调动","example":"Installations often **deploy** sound and lighting to heighten emotional impact.","translation":"装置艺术常巧妙调动声音与灯光来增强情感冲击力。","id":"u4_179"},{"unit":4,"type":"word","word":"kaleidoscopic","phonetic":"/kəˌlaɪdəˈskɒpɪk/","meaning":"a. 千变万化的；如万花筒般的","example":"Thousands of wings formed a **kaleidoscopic** pattern across the gallery wall.","translation":"成千上万片翅膀在画廊墙面上拼出如万花筒般绚丽多变的图案。","id":"u4_180"},{"unit":4,"type":"word","word":"radiate","phonetic":"/ˈreɪdieɪt/","meaning":"vi. 辐射开来；向周围伸展","example":"Concentric rings of vibrant blue **radiate** outward from the center of the panel.","translation":"鲜艳的蓝色同心圆环从画板中心向四周辐射延展。","id":"u4_181"},{"unit":4,"type":"word","word":"cinematic","phonetic":"/ˌsɪnəˈmætɪk/","meaning":"a. 电影的","example":"The darkened room gave the slow-motion projection a haunting **cinematic** quality.","translation":"昏暗的展厅赋予了慢镜头投影一种令人难忘的电影质感。","id":"u4_182"},{"unit":4,"type":"word","word":"sublime","phonetic":"/səˈblaɪm/","meaning":"a. 壮丽的；令人赞叹的","example":"The work balances a sense of the **sublime** with an uneasy awareness of loss.","translation":"这件作品在令人赞叹的崇高感与对逝去的不安意识之间取得了平衡。","id":"u4_183"},{"unit":4,"type":"word","word":"disconcertingly","phonetic":"/ˌdɪskənˈsɜːtɪŋli/","meaning":"ad. 令人不安地","example":"Up close, the shimmering surface turns out to be **disconcertingly** fragile.","translation":"凑近一看，那片闪耀的表面竟呈现出令人不安的脆弱感。","id":"u4_184"},{"unit":4,"type":"word","word":"electrify","phonetic":"/ɪˈlektrɪfaɪ/","meaning":"vt. 使激动","example":"Her bold reimagining of classical imagery **electrified** audiences at the biennial.","translation":"她对古典意象的大胆重构令双年展观众激动不已。","id":"u4_185"},{"unit":4,"type":"word","word":"ethereally","phonetic":"/ɪˈθɪəriəli/","meaning":"ad. 优雅地；超凡地","example":"The suspended paper wings drifted **ethereally** in the faint air current.","translation":"悬挂的纸翼在微弱的气流中超凡脱俗地轻轻飘动。","id":"u4_186"},{"unit":4,"type":"word","word":"attuned","phonetic":"/əˈtjuːnd/","meaning":"a. （对···）熟悉的，适应的","example":"Visual art can make viewers more **attuned** to the vulnerability of the natural world.","translation":"视觉艺术能让观者对自然界的脆弱性更加敏锐。","id":"u4_187"},{"unit":4,"type":"phrase","word":"be steeped with","phonetic":"—","meaning":"深深浸淫；饱含（某品质）","example":"The Baroque canvas **is steeped with** quiet melancholy and moral reflection.","translation":"这幅巴洛克画作饱含着沉静的忧郁与道德省思。","id":"u4_188"},{"unit":4,"type":"phrase","word":"stem from","phonetic":"—","meaning":"起源于；来自","example":"Our fascination with metamorphosis **stems from** a deep longing for renewal.","translation":"我们对蜕变的着迷源于内心深处对重生的渴望。","id":"u4_189"},{"unit":4,"type":"phrase","word":"on the cusp of","phonetic":"—","meaning":"将要进入特定状态","example":"Ecologists warn that several butterfly species are **on the cusp of** extinction.","translation":"生态学家警告称，多个蝴蝶物种正处于灭绝的边缘。","id":"u4_190"},{"unit":5,"type":"word","word":"revitalization","phonetic":"/ˌriːˌvaɪtəlaɪˈzeɪʃn/","meaning":"n. 新生；复兴","example":"Rural **revitalization** requires aligning agricultural innovation with social welfare.","translation":"乡村振兴需要将农业创新与社会福祉统筹结合起来。","id":"u5_191"},{"unit":5,"type":"word","word":"persistent","phonetic":"/pəˈsɪstənt/","meaning":"a. 持续存在的；继续发生的","example":"Policymakers are tackling **persistent** income gaps between cities and the countryside.","translation":"政策制定者正在着力解决城乡之间持续存在的收入差距。","id":"u5_192"},{"unit":5,"type":"word","word":"inevitable","phonetic":"/ɪnˈevɪtəb(ə)l/","meaning":"a. 不可避免的；必然（发生）的","example":"Rural decline is not an **inevitable** byproduct of rapid urbanization.","translation":"乡村衰落并非快速城市化不可避免的副产品。","id":"u5_193"},{"unit":5,"type":"word","word":"inadequate","phonetic":"/ɪnˈædɪkwət/","meaning":"a. 不充分的；不足的；不够的","example":"**Inadequate** cold-chain storage causes substantial post-harvest food losses.","translation":"冷链仓储不足导致了严重的产后粮食损耗。","id":"u5_194"},{"unit":5,"type":"word","word":"holistic","phonetic":"/həˈlɪstɪk/","meaning":"a. 整体的；全面的","example":"The report advocates a **holistic** strategy linking food systems, health, and jobs.","translation":"该报告倡导一项将粮食体系、健康与就业联系起来的整体战略。","id":"u5_195"},{"unit":5,"type":"word","word":"leverage","phonetic":"/ˈliːvərɪdʒ/","meaning":"vt. 最大限度地利用；最优化使用","example":"Small farms can **leverage** digital platforms to reach urban consumers directly.","translation":"小农户可以充分利用数字平台直接触达城市消费者。","id":"u5_196"},{"unit":5,"type":"word","word":"comprehensive","phonetic":"/ˌkɒmprɪˈhensɪv/","meaning":"a. 全面的；综合性的","example":"Lasting progress depends on **comprehensive** investments in roads, schools, and clinics.","translation":"持久的进步取决于对道路、学校和诊所的综合性投入。","id":"u5_197"},{"unit":5,"type":"word","word":"foster","phonetic":"/ˈfɒstə(r)/","meaning":"vt. 促进；鼓励；培养","example":"Local cooperatives help **foster** entrepreneurship among young villagers.","translation":"当地合作社有助于培养农村青年的创业精神。","id":"u5_198"},{"unit":5,"type":"word","word":"prioritize","phonetic":"/praɪˈɒrətaɪz/","meaning":"vt. 优先考虑","example":"Development budgets should **prioritize** clean water and reliable rural electricity.","translation":"发展预算应当优先保障农村清洁饮水与稳定供电。","id":"u5_199"},{"unit":5,"type":"word","word":"linkage","phonetic":"/ˈlɪŋkɪdʒ/","meaning":"n. 联系；关联；连接","example":"Stronger rural-urban **linkages** create resilient supply chains for both sides.","translation":"更紧密的城乡联系能为双方打造更具韧性的供应链。","id":"u5_200"},{"unit":5,"type":"word","word":"symbiotic","phonetic":"/ˌsɪmbaɪˈɒtɪk/","meaning":"a. 共生的；互惠互利的","example":"Cities and surrounding villages thrive best in a **symbiotic** economic relationship.","translation":"城市与周边乡村在互惠共生的经济关系中发展得最为繁荣。","id":"u5_201"},{"unit":5,"type":"word","word":"springboard","phonetic":"/ˈsprɪŋbɔːd/","meaning":"n. 跳板；推动力","example":"Expanding agro-processing can serve as a **springboard** for regional growth.","translation":"发展农产品加工业可以成为区域经济增长的跳板。","id":"u5_202"},{"unit":5,"type":"word","word":"facilitate","phonetic":"/fəˈsɪlɪteɪt/","meaning":"vt. 促进","example":"Mobile banking **facilitates** micro-loans for farmers without collateral.","translation":"移动银行服务促进了面向无抵押农户的小额信贷发放。","id":"u5_203"},{"unit":5,"type":"word","word":"diversified","phonetic":"/daɪˈvɜːsɪfaɪd/","meaning":"a. 多样化的","example":"A **diversified** rural economy buffers households against crop price shocks.","translation":"多样化的乡村经济能帮助农户抵御农产品价格波动的冲击。","id":"u5_204"},{"unit":5,"type":"word","word":"empower","phonetic":"/ɪmˈpaʊə(r)/","meaning":"vt. 授权；给予···权力","example":"Vocational training programs **empower** rural women to launch independent businesses.","translation":"职业培训项目赋予农村女性创办独立企业的力量。","id":"u5_205"},{"unit":5,"type":"word","word":"compartmentalized","phonetic":"/ˌkɒmpɑːtˈmentəlaɪzd/","meaning":"a. 分隔的；隔开的","example":"Traditional policies treated urban and rural planning as **compartmentalized** spheres.","translation":"传统政策往往将城市规划与乡村规划视为彼此分隔的领域。","id":"u5_206"},{"unit":5,"type":"word","word":"reliance","phonetic":"/rɪˈlaɪəns/","meaning":"n. 依赖；依靠","example":"Heavy **reliance** on a single staple crop leaves villages vulnerable to drought.","translation":"过度依赖单一主粮作物会使村庄在干旱面前不堪一击。","id":"u5_207"},{"unit":5,"type":"word","word":"undeniably","phonetic":"/ˌʌndɪˈnaɪəbli/","meaning":"ad. 不可否认地；无可争辩地","example":"Digital connectivity has **undeniably** widened market access for remote growers.","translation":"数字互联不可否认地拓宽了偏远地区种植户的市场渠道。","id":"u5_208"},{"unit":5,"type":"word","word":"nutritious","phonetic":"/njuˈtrɪʃəs/","meaning":"a. 有营养的；滋养的","example":"Rising urban incomes have boosted demand for fresh, **nutritious** produce.","translation":"城市居民收入的提高拉动了对新鲜、有营养农产品的需求。","id":"u5_209"},{"unit":5,"type":"word","word":"horticultural","phonetic":"/ˌhɔːtɪˈkʌltʃərəl/","meaning":"a. 园艺（学）的","example":"High-value **horticultural** crops generate higher returns per acre than grains.","translation":"高附加值园艺作物每英亩带来的收益高于传统谷物。","id":"u5_210"},{"unit":5,"type":"word","word":"wholesaling","phonetic":"/ˈhəʊlseɪlɪŋ/","meaning":"n. 批发","example":"Off-farm jobs in food processing, transport, and **wholesaling** are expanding rapidly.","translation":"食品加工、运输和批发等非农就业岗位正在迅速增长。","id":"u5_211"},{"unit":5,"type":"word","word":"welfare","phonetic":"/ˈwelfeə(r)/","meaning":"n. 幸福；福利","example":"Equitable public services are essential for improving rural **welfare**.","translation":"公平的公共服务对于提升乡村居民福祉至关重要。","id":"u5_212"},{"unit":5,"type":"word","word":"distorted","phonetic":"/dɪˈstɔːtɪd/","meaning":"a. 歪曲的；曲解的","example":"Outdated subsidies can create **distorted** incentives that harm soil health.","translation":"过时的补贴政策可能会产生扭曲的激励，损害土壤健康。","id":"u5_213"},{"unit":5,"type":"word","word":"incentive","phonetic":"/ɪnˈsentɪv/","meaning":"n. 刺激；激励；动机","example":"Tax breaks give agribusinesses a clear **incentive** to invest in rural hubs.","translation":"税收减免为农业企业投资乡村枢纽提供了明确的激励。","id":"u5_214"},{"unit":5,"type":"word","word":"institutional","phonetic":"/ˌɪnstɪˈtjuːʃənl/","meaning":"a. 机构的","example":"Lasting reform requires **institutional** support alongside private capital.","translation":"持久的改革除了私人资本外，还需要机构层面的制度支持。","id":"u5_215"},{"unit":5,"type":"word","word":"profitability","phonetic":"/ˌprɒfɪtəˈbɪləti/","meaning":"n. 获利（状况）；盈利（情况）","example":"Precision irrigation significantly improved the **profitability** of family farms.","translation":"精准灌溉显著提升了家庭农场的盈利能力。","id":"u5_216"},{"unit":5,"type":"word","word":"transition","phonetic":"/trænˈzɪʃn/","meaning":"vi. 过渡；转变","example":"Many smallholders are **transitioning** from subsistence farming to commercial markets.","translation":"许多小农户正从自给自足的农业向商业化市场过渡。","id":"u5_217"},{"unit":5,"type":"word","word":"sanitation","phonetic":"/ˌsænɪˈteɪʃn/","meaning":"n. 公共卫生；环境卫生","example":"Upgrading rural **sanitation** dramatically lowers rates of waterborne disease.","translation":"改善农村环境卫生能大幅降低水传播疾病的发病率。","id":"u5_218"},{"unit":5,"type":"word","word":"cluster","phonetic":"/ˈklʌstə(r)/","meaning":"vi. 群聚；聚集 n. [C] a group of things of the same kind that are very close together （人或物的）组，群，簇","example":"Agro-processing firms often **cluster** around secondary towns to share logistics.","translation":"农产品加工企业常聚集在次级城镇周边以共享物流设施。","id":"u5_219"},{"unit":5,"type":"word","word":"transfer","phonetic":"/trænsˈfɜː(r)/","meaning":"v. （使）转移；（使）迁移","example":"Training centers help **transfer** modern agronomic techniques to local growers.","translation":"培训中心有助于将现代农艺技术转移并推广给当地种植户。","id":"u5_220"},{"unit":5,"type":"word","word":"motorized","phonetic":"/ˈməʊtəraɪzd/","meaning":"a. 装发动机的；机动的","example":"Access to **motorized** transport enables farmers to deliver perishable goods on time.","translation":"拥有机动运输工具使农户能够按时运送易腐农产品。","id":"u5_221"},{"unit":5,"type":"word","word":"resident","phonetic":"/ˈrezɪdənt/","meaning":"n. 居民；居住者","example":"Reliable broadband allows rural **residents** to access telemedicine and online courses.","translation":"稳定的宽带网络让乡村居民能够享受远程医疗和在线课程。","id":"u5_222"},{"unit":5,"type":"word","word":"distribution","phonetic":"/ˌdɪstrɪˈbjuːʃn/","meaning":"n. （商品）运销，经销，分销","example":"Streamlining food **distribution** cuts retail costs while raising farm-gate prices.","translation":"优化食品分销链条既能降低零售成本，又能提高农户收购价。","id":"u5_223"},{"unit":5,"type":"word","word":"deforestation","phonetic":"/ˌdiːˌfɒrɪˈsteɪʃn/","meaning":"n. 滥伐森林","example":"Sustainable intensification boosts yields without driving further **deforestation**.","translation":"可持续集约化农业既能提高单产，又不会加剧森林滥伐。","id":"u5_224"},{"unit":5,"type":"word","word":"vibrant","phonetic":"/ˈvaɪbrənt/","meaning":"a. 充满生机的；生气勃勃的","example":"Targeted investment can turn overlooked villages into **vibrant** local economies.","translation":"有针对性的投资可以将被忽视的村庄转化为充满生机的地方经济体。","id":"u5_225"},{"unit":5,"type":"word","word":"retain","phonetic":"/rɪˈteɪn/","meaning":"vt. 保留；保持","example":"Better career prospects help rural communities **retain** educated young talent.","translation":"更好的职业前景有助于乡村社区留住受过教育的青年人才。","id":"u5_226"},{"unit":5,"type":"word","word":"socioeconomic","phonetic":"/ˌsəʊsiəʊˌiːkəˈnɒmɪk/","meaning":"a. 社会经济的","example":"The survey examined **socioeconomic** barriers facing young rural entrepreneurs.","translation":"这项调查考察了年轻乡村创业者面临的社会经济障碍。","id":"u5_227"},{"unit":5,"type":"word","word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","meaning":"vt. 减轻；缓和","example":"Drought-tolerant seeds help **mitigate** the impact of erratic rainfall.","translation":"耐旱种子有助于减轻不稳定降雨带来的冲击。","id":"u5_228"},{"unit":5,"type":"word","word":"rectify","phonetic":"/ˈrektɪfaɪ/","meaning":"vt. 纠正；修正","example":"Decisive policy action is needed to **rectify** decades of rural underinvestment.","translation":"需要采取果断的政策行动来纠正数十年来乡村投入不足的局面。","id":"u5_229"},{"unit":5,"type":"phrase","word":"bear / take / suffer the brunt of","phonetic":"—","meaning":"首当其冲","example":"Low-income farming households often **bear the brunt of** extreme weather events.","translation":"低收入农户往往在极端天气事件中首当其冲。","id":"u5_230"},{"unit":5,"type":"phrase","word":"in terms of","phonetic":"—","meaning":"谈及；就···而言","example":"The initiative proved transformative **in terms of** both rural jobs and nutrition.","translation":"就乡村就业和营养改善而言，这项举措都带来了深刻变革。","id":"u5_231"}];
+
+const STORAGE_KEY = "grad_eng_humanities_u1_u5_v1";
+
+const defaultState = {
+  mastered: {},
+  starred: {},
+  mistakes: {},
+  settings: {
+    theme: "light",
+    shuffle: false,
+    autoSpeak: true,
+    accent: "en-GB",
+    quickNext: false,
+    onlyUnmastered: true
+  }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    return {
+      mastered: parsed.mastered || {},
+      starred: parsed.starred || {},
+      mistakes: parsed.mistakes || {},
+      settings: Object.assign({}, defaultState.settings, parsed.settings || {})
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Fallback silently in restricted webviews
+  }
+}
+
+let state = loadState();
+let currentTab = "study";
+let currentScope = "all";
+let listFilter = "all";
+let maskZh = false;
+let maskEn = false;
+
+// Study session queue
+let queue = [];
+let sessionPassed = new Set();
+let sessionTotal = 0;
+let historyStack = [];
+let cardPhase = "front"; // "front" | "hint" | "reveal_know" | "reveal_forgot"
+let currentItem = null;
+
+// Toast helper
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+// Escape HTML & highlight **...**
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatExample(str) {
+  const escaped = escapeHtml(str);
+  return escaped.replace(/\*\*(.+?)\*\*/g, "<mark>$1</mark>");
+}
+
+function cleanSpeechText(str) {
+  return str
+    .replace(/\*\*/g, "")
+    .replace(/sb\.|sth\./g, m => (m === "sb." ? "somebody" : "something"))
+    .replace(/\//g, " or ")
+    .replace(/…|\.\.\./g, " ");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("当前浏览器不支持语音朗读，建议用 Chrome/Edge 打开");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(cleanSpeechText(text));
+    utter.lang = state.settings.accent || "en-GB";
+    utter.rate = 0.94;
+    const voices = window.speechSynthesis.getVoices();
+    if (voices && voices.length) {
+      const exact = voices.find(v => v.lang && v.lang.toLowerCase() === utter.lang.toLowerCase());
+      const prefix = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (exact) utter.voice = exact;
+      else if (prefix) utter.voice = prefix;
+    }
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    showToast("语音朗读调用失败");
+  }
+}
+
+function getScopedItems(scope) {
+  if (scope === "all") return VOCAB.slice();
+  if (scope === "phrases") return VOCAB.filter(x => x.type === "phrase");
+  if (scope === "starred") return VOCAB.filter(x => state.starred[x.id]);
+  if (scope.startsWith("u")) {
+    const u = Number(scope.slice(1));
+    return VOCAB.filter(x => x.unit === u);
+  }
+  return VOCAB.slice();
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initSession(forceAllInScope = false) {
+  let pool = getScopedItems(currentScope);
+  if (state.settings.onlyUnmastered && !forceAllInScope && currentScope !== "starred") {
+    pool = pool.filter(x => !state.mastered[x.id]);
+  }
+  if (state.settings.shuffle) {
+    pool = shuffleArr(pool);
+  }
+  queue = pool.map(item => ({ item, isRetry: false }));
+  sessionPassed = new Set();
+  sessionTotal = pool.length;
+  historyStack = [];
+  nextCard(false);
+  updateSubtitle();
+}
+
+function updateSubtitle() {
+  const el = document.getElementById("topSubtitle");
+  if (currentScope.startsWith("u")) {
+    const u = Number(currentScope.slice(1));
+    el.textContent = `Unit ${u} · ${UNIT_META[u].title}`;
+  } else if (currentScope === "phrases") {
+    el.textContent = "Units 1–5 精选短语（12 条）";
+  } else if (currentScope === "starred") {
+    const cnt = Object.keys(state.starred).filter(k => state.starred[k]).length;
+    el.textContent = `我的生词本（${cnt} 词）`;
+  } else {
+    el.textContent = "Reading A · Units 1–5（231 词）";
+  }
+}
+
+function nextCard(pushHistory = true) {
+  if (pushHistory && currentItem) {
+    historyStack.push(currentItem);
+    if (historyStack.length > 30) historyStack.shift();
+  }
+  if (queue.length === 0) {
+    currentItem = null;
+    cardPhase = "front";
+    renderStudy();
+    return;
+  }
+  currentItem = queue.shift();
+  cardPhase = "front";
+  renderStudy();
+  if (state.settings.autoSpeak && currentTab === "study") {
+    speak(currentItem.item.word);
+  }
+}
+
+function prevCard() {
+  if (historyStack.length === 0) return;
+  if (currentItem) {
+    queue.unshift(currentItem);
+  }
+  currentItem = historyStack.pop();
+  cardPhase = "front";
+  renderStudy();
+}
+
+function scheduleRetry(item) {
+  const alreadyQueued = queue.some(q => q.item.id === item.id);
+  if (alreadyQueued) return;
+  const insertAt = Math.min(queue.length, 3 + Math.floor(Math.random() * 3));
+  queue.splice(insertAt, 0, { item, isRetry: true });
+}
+
+function handleKnow() {
+  if (!currentItem) return;
+  const item = currentItem.item;
+  state.mastered[item.id] = true;
+  saveState();
+  sessionPassed.add(item.id);
+  if (state.settings.quickNext) {
+    nextCard(true);
+  } else {
+    cardPhase = "reveal_know";
+    renderStudy();
+  }
+}
+
+function handleFuzzy() {
+  if (!currentItem) return;
+  cardPhase = "hint";
+  renderStudy();
+}
+
+function handleForgot() {
+  if (!currentItem) return;
+  const item = currentItem.item;
+  delete state.mastered[item.id];
+  state.mistakes[item.id] = (state.mistakes[item.id] || 0) + 1;
+  saveState();
+  sessionPassed.delete(item.id);
+  scheduleRetry(item);
+  cardPhase = "reveal_forgot";
+  renderStudy();
+}
+
+function handleRecalledFromHint() {
+  if (!currentItem) return;
+  const item = currentItem.item;
+  // Recalled with hint: keep in retry queue once to reinforce, do not mark fully mastered yet
+  scheduleRetry(item);
+  cardPhase = "reveal_forgot";
+  showToast("已加入本轮稍后巩固");
+  renderStudy();
+}
+
+function handleUndoKnow() {
+  if (!currentItem) return;
+  const item = currentItem.item;
+  delete state.mastered[item.id];
+  state.mistakes[item.id] = (state.mistakes[item.id] || 0) + 1;
+  saveState();
+  sessionPassed.delete(item.id);
+  scheduleRetry(item);
+  cardPhase = "reveal_forgot";
+  showToast("已标为不认识，稍后回炉");
+  renderStudy();
+}
+
+function toggleStar(id) {
+  if (state.starred[id]) {
+    delete state.starred[id];
+    showToast("已移出生词本");
+  } else {
+    state.starred[id] = true;
+    showToast("已加入生词本");
+  }
+  saveState();
+  if (currentTab === "study") renderStudy();
+  if (currentTab === "list") renderList();
+  renderStats();
+}
+
+function renderStudy() {
+  const stage = document.getElementById("cardStage");
+  const retryCount = queue.filter(q => q.isRetry).length + (currentItem && currentItem.isRetry ? 1 : 0);
+  const doneCount = sessionPassed.size;
+  const pct = sessionTotal > 0 ? Math.min(100, Math.round((doneCount / sessionTotal) * 100)) : 100;
+
+  document.getElementById("progText").innerHTML = `本轮进度：<strong>${doneCount} / ${sessionTotal}</strong>`;
+  document.getElementById("retryText").textContent = `待回炉：${retryCount}`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+
+  if (!currentItem) {
+    const scopedAll = getScopedItems(currentScope);
+    const isEmptyStarred = currentScope === "starred" && scopedAll.length === 0;
+    stage.innerHTML = `
+      <div class="done-card">
+        <div class="done-icon">${isEmptyStarred ? "⭐" : "🎉"}</div>
+        <h2>${isEmptyStarred ? "生词本还是空的" : "本轮词库已全部过关！"}</h2>
+        <p>${
+          isEmptyStarred
+            ? "背词时点击卡片右上角的星星，就可以把难记的词收进生词本集中刷。"
+            : `当前分组共 ${scopedAll.length} 词，已全部标熟或完成本轮回炉复习。`
+        }</p>
+        <div class="done-actions">
+          ${
+            !isEmptyStarred
+              ? `<button class="act-btn act-next" id="btnReviewAgain">再刷一遍当前分组全部 ${scopedAll.length} 词</button>`
+              : `<button class="act-btn act-next" id="btnBackAll">回到全部词库</button>`
+          }
+        </div>
+      </div>
+    `;
+    const btnAgain = document.getElementById("btnReviewAgain");
+    if (btnAgain) btnAgain.onclick = () => initSession(true);
+    const btnBack = document.getElementById("btnBackAll");
+    if (btnBack) btnBack.onclick = () => setScope("all");
+    return;
+  }
+
+  const { item, isRetry } = currentItem;
+  const isStarred = !!state.starred[item.id];
+  const isLong = item.word.length > 16;
+
+  let bodyHtml = "";
+  if (cardPhase === "front") {
+    bodyHtml = `<div class="hint-placeholder">先回忆词义，再点击下方按钮</div>`;
+  } else if (cardPhase === "hint") {
+    bodyHtml = `
+      <div class="reveal-box">
+        <div class="example-block">
+          <div class="example-head">
+            <span class="example-label">语境提示 · 补充例句（非课文原句）</span>
+            <button class="example-speak" id="btnSpeakEx">🔊 读例句</button>
+          </div>
+          <p class="example-en">${formatExample(item.example)}</p>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="reveal-box">
+        <div class="meaning-block">
+          <div class="meaning-label">教材词表释义</div>
+          <div class="meaning-text">${escapeHtml(item.meaning)}</div>
+        </div>
+        <div class="example-block">
+          <div class="example-head">
+            <span class="example-label">补充例句（研究生阅读难度 · 非课文原句）</span>
+            <button class="example-speak" id="btnSpeakEx">🔊 读例句</button>
+          </div>
+          <p class="example-en">${formatExample(item.example)}</p>
+          <p class="example-zh">${escapeHtml(item.translation)}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  let dockHtml = "";
+  if (cardPhase === "front") {
+    dockHtml = `
+      <div class="btn-grid-3">
+        <button class="act-btn act-know" id="btnKnow">认识<small>标熟</small></button>
+        <button class="act-btn act-fuzzy" id="btnFuzzy">模糊<small>看例句</small></button>
+        <button class="act-btn act-forgot" id="btnForgot">不认识<small>看释义</small></button>
+      </div>
+    `;
+  } else if (cardPhase === "hint") {
+    dockHtml = `
+      <div class="btn-grid-2">
+        <button class="act-btn act-fuzzy" id="btnRecalled">想起来了<small>稍后再巩固</small></button>
+        <button class="act-btn act-forgot" id="btnStillForgot">还是不认识<small>查看中文</small></button>
+      </div>
+    `;
+  } else if (cardPhase === "reveal_know") {
+    dockHtml = `
+      <button class="act-btn act-next" id="btnNext">下一个 →</button>
+      <button class="act-sub-link" id="btnUndoKnow">其实记错了，标为「不认识」并稍后回炉</button>
+    `;
+  } else {
+    dockHtml = `
+      <button class="act-btn act-next" id="btnNext">记住了，下一个 →</button>
+    `;
+  }
+
+  stage.innerHTML = `
+    <div class="word-card" id="activeCard">
+      <div class="card-head">
+        <div class="badge-row">
+          <span class="badge">Unit ${item.unit}</span>
+          <span class="badge ${item.type === "phrase" ? "phrase" : ""}">${item.type === "phrase" ? "短语" : "单词"}</span>
+          ${isRetry ? `<span class="badge retry">回炉复习</span>` : ""}
+        </div>
+        <div class="card-tools">
+          <button class="mini-btn" id="btnPrev" title="上一个" ${historyStack.length === 0 ? "disabled" : ""}>↩</button>
+          <button class="mini-btn ${isStarred ? "starred" : ""}" id="btnStar" title="生词本">${isStarred ? "★" : "☆"}</button>
+        </div>
+      </div>
+
+      <div class="word-hero">
+        <h1 class="word-text ${isLong ? "long" : ""}">${escapeHtml(item.word)}</h1>
+        <div class="phonetic-row" id="btnSpeakWord">
+          <span class="phonetic">${escapeHtml(item.phonetic === "—" ? "点击听读音" : item.phonetic)}</span>
+          <span class="speak-tag">🔊 ${state.settings.accent === "en-GB" ? "英" : "美"}</span>
+        </div>
+      </div>
+
+      ${bodyHtml}
+    </div>
+    <div class="action-dock">${dockHtml}</div>
+  `;
+
+  document.getElementById("btnSpeakWord").onclick = () => speak(item.word);
+  document.getElementById("btnPrev").onclick = prevCard;
+  document.getElementById("btnStar").onclick = () => toggleStar(item.id);
+  const btnSpeakEx = document.getElementById("btnSpeakEx");
+  if (btnSpeakEx) btnSpeakEx.onclick = () => speak(item.example);
+
+  if (cardPhase === "front") {
+    document.getElementById("btnKnow").onclick = handleKnow;
+    document.getElementById("btnFuzzy").onclick = handleFuzzy;
+    document.getElementById("btnForgot").onclick = handleForgot;
+  } else if (cardPhase === "hint") {
+    document.getElementById("btnRecalled").onclick = handleRecalledFromHint;
+    document.getElementById("btnStillForgot").onclick = handleForgot;
+  } else {
+    document.getElementById("btnNext").onclick = () => nextCard(true);
+    const btnUndo = document.getElementById("btnUndoKnow");
+    if (btnUndo) btnUndo.onclick = handleUndoKnow;
+  }
+}
+
+// Swipe left/right on card (only when revealed -> swipe left for next; swipe right for prev)
+let touchStartX = 0;
+let touchStartY = 0;
+document.getElementById("cardStage").addEventListener("touchstart", e => {
+  if (!e.touches.length) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.getElementById("cardStage").addEventListener("touchend", e => {
+  if (!e.changedTouches.length || !currentItem) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  if (dx < 0 && (cardPhase === "reveal_know" || cardPhase === "reveal_forgot")) {
+    nextCard(true);
+  } else if (dx > 0 && historyStack.length > 0) {
+    prevCard();
+  }
+}, { passive: true });
+
+// Word List view
+const expandedListIds = new Set();
+function renderList() {
+  const container = document.getElementById("wordList");
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  let items = getScopedItems(currentScope);
+  if (listFilter === "mastered") items = items.filter(x => state.mastered[x.id]);
+  if (listFilter === "unmastered") items = items.filter(x => !state.mastered[x.id]);
+  if (q) {
+    items = items.filter(x =>
+      x.word.toLowerCase().includes(q) || x.meaning.toLowerCase().includes(q)
+    );
+  }
+
+  if (items.length === 0) {
+    container.innerHTML = `<div class="done-card" style="padding:28px;"><p style="margin:0;">没有匹配的词条</p></div>`;
+    return;
+  }
+
+  container.innerHTML = items.map(item => {
+    const isMastered = !!state.mastered[item.id];
+    const isExp = expandedListIds.has(item.id);
+    const statusCls = isMastered ? "mastered" : (state.mistakes[item.id] ? "learning" : "new");
+    const statusTxt = isMastered ? "已掌握" : (state.mistakes[item.id] ? "易错" : "未背");
+    return `
+      <div class="list-item" data-id="${item.id}">
+        <div class="list-item-top">
+          <div>
+            <span class="list-word ${maskEn && !isExp ? "masked" : ""}">${escapeHtml(item.word)}</span>
+            <span class="list-phon">${escapeHtml(item.phonetic === "—" ? "短语" : item.phonetic)}</span>
+          </div>
+          <span class="status-dot ${statusCls}">U${item.unit} · ${statusTxt}</span>
+        </div>
+        <div class="list-meaning ${maskZh && !isExp ? "masked" : ""}">${escapeHtml(item.meaning)}</div>
+        ${
+          isExp
+            ? `<div class="list-example">
+                <div>${formatExample(item.example)}</div>
+                <div style="margin-top:4px; color:var(--text-muted);">${escapeHtml(item.translation)}</div>
+                <div style="margin-top:8px; display:flex; gap:8px;">
+                  <button class="btn-outline" data-act="speak" data-id="${item.id}">🔊 读单词</button>
+                  <button class="btn-outline" data-act="star" data-id="${item.id}">${state.starred[item.id] ? "★ 已在生词本" : "☆ 加生词本"}</button>
+                  <button class="btn-outline" data-act="master" data-id="${item.id}">${isMastered ? "取消标熟" : "标为已掌握"}</button>
+                </div>
+              </div>`
+            : ""
+        }
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("wordList").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]");
+  if (btn) {
+    e.stopPropagation();
+    const id = btn.dataset.id;
+    const item = VOCAB.find(x => x.id === id);
+    if (!item) return;
+    if (btn.dataset.act === "speak") speak(item.word);
+    if (btn.dataset.act === "star") toggleStar(id);
+    if (btn.dataset.act === "master") {
+      if (state.mastered[id]) delete state.mastered[id];
+      else state.mastered[id] = true;
+      saveState();
+      renderList();
+      renderStats();
+    }
+    return;
+  }
+  const row = e.target.closest(".list-item");
+  if (!row) return;
+  const id = row.dataset.id;
+  if (expandedListIds.has(id)) expandedListIds.delete(id);
+  else expandedListIds.add(id);
+  renderList();
+});
+
+// Stats & Settings
+function renderStats() {
+  const masteredCnt = VOCAB.filter(x => state.mastered[x.id]).length;
+  const starredCnt = VOCAB.filter(x => state.starred[x.id]).length;
+  document.getElementById("statMastered").textContent = masteredCnt;
+  document.getElementById("statRemaining").textContent = VOCAB.length - masteredCnt;
+  document.getElementById("statStarred").textContent = starredCnt;
+
+  const listEl = document.getElementById("unitStatsList");
+  listEl.innerHTML = [1, 2, 3, 4, 5].map(u => {
+    const items = VOCAB.filter(x => x.unit === u);
+    const done = items.filter(x => state.mastered[x.id]).length;
+    const pct = Math.round((done / items.length) * 100);
+    return `
+      <div class="unit-stat-row">
+        <div class="unit-stat-head">
+          <span><strong>Unit ${u}</strong> · ${escapeHtml(UNIT_META[u].title)}</span>
+          <span style="color:var(--text-muted);">${done} / ${items.length} (${pct}%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("optAutoSpeak").checked = !!state.settings.autoSpeak;
+  document.getElementById("optQuickNext").checked = !!state.settings.quickNext;
+  document.getElementById("optOnlyUnmastered").checked = !!state.settings.onlyUnmastered;
+  document.getElementById("btnAccent").textContent = state.settings.accent === "en-GB" ? "英音 UK" : "美音 US";
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.settings.theme);
+  document.getElementById("btnTheme").textContent = state.settings.theme === "dark" ? "☀️" : "🌙";
+  const shuffleBtn = document.getElementById("btnShuffle");
+  shuffleBtn.textContent = state.settings.shuffle ? "乱序" : "顺序";
+  shuffleBtn.classList.toggle("active", !!state.settings.shuffle);
+}
+
+function setScope(scope) {
+  currentScope = scope;
+  document.querySelectorAll("#scopeBar .chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.scope === scope);
+  });
+  initSession(false);
+  if (currentTab === "list") renderList();
+}
+
+// Event bindings
+document.getElementById("scopeBar").addEventListener("click", e => {
+  const chip = e.target.closest(".chip[data-scope]");
+  if (!chip) return;
+  setScope(chip.dataset.scope);
+});
+
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.onclick = () => {
+    currentTab = btn.dataset.tab;
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("viewStudy").classList.toggle("active", currentTab === "study");
+    document.getElementById("viewList").classList.toggle("active", currentTab === "list");
+    document.getElementById("viewStats").classList.toggle("active", currentTab === "stats");
+    if (currentTab === "list") renderList();
+    if (currentTab === "stats") renderStats();
+  };
+});
+
+document.getElementById("btnTheme").onclick = () => {
+  state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+};
+
+document.getElementById("btnShuffle").onclick = () => {
+  state.settings.shuffle = !state.settings.shuffle;
+  saveState();
+  applyTheme();
+  initSession(false);
+  showToast(state.settings.shuffle ? "已切换为乱序背词" : "已切换为教材顺序");
+};
+
+document.getElementById("searchInput").addEventListener("input", renderList);
+
+document.querySelectorAll(".list-toggles .chip[data-lfilter]").forEach(btn => {
+  btn.onclick = () => {
+    listFilter = btn.dataset.lfilter;
+    document.querySelectorAll(".list-toggles .chip[data-lfilter]").forEach(b => {
+      b.classList.toggle("active", b === btn);
+    });
+    renderList();
+  };
+});
+
+document.getElementById("btnMaskZh").onclick = function() {
+  maskZh = !maskZh;
+  this.classList.toggle("active", maskZh);
+  expandedListIds.clear();
+  renderList();
+};
+
+document.getElementById("btnMaskEn").onclick = function() {
+  maskEn = !maskEn;
+  this.classList.toggle("active", maskEn);
+  expandedListIds.clear();
+  renderList();
+};
+
+document.getElementById("optAutoSpeak").onchange = e => {
+  state.settings.autoSpeak = e.target.checked;
+  saveState();
+};
+document.getElementById("optQuickNext").onchange = e => {
+  state.settings.quickNext = e.target.checked;
+  saveState();
+};
+document.getElementById("optOnlyUnmastered").onchange = e => {
+  state.settings.onlyUnmastered = e.target.checked;
+  saveState();
+  initSession(false);
+};
+document.getElementById("btnAccent").onclick = () => {
+  state.settings.accent = state.settings.accent === "en-GB" ? "en-US" : "en-GB";
+  saveState();
+  renderStats();
+  if (currentTab === "study") renderStudy();
+  showToast(state.settings.accent === "en-GB" ? "已切换为英音" : "已切换为美音");
+};
+
+document.getElementById("btnExport").onclick = () => {
+  const box = document.getElementById("backupBox");
+  const str = JSON.stringify(state);
+  box.value = str;
+  box.select();
+  try {
+    navigator.clipboard && navigator.clipboard.writeText(str);
+    showToast("进度已导出到下方文本框并尝试复制");
+  } catch (e) {
+    showToast("已导出，请手动复制下方文本框内容");
+  }
+};
+
+document.getElementById("btnImport").onclick = () => {
+  const raw = document.getElementById("backupBox").value.trim();
+  if (!raw) {
+    showToast("请先粘贴之前导出的进度文本");
+    return;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    state = {
+      mastered: parsed.mastered || {},
+      starred: parsed.starred || {},
+      mistakes: parsed.mistakes || {},
+      settings: Object.assign({}, defaultState.settings, parsed.settings || {})
+    };
+    saveState();
+    applyTheme();
+    initSession(false);
+    renderStats();
+    showToast("进度导入成功！");
+  } catch (e) {
+    showToast("格式有误，导入失败");
+  }
+};
+
+document.getElementById("btnResetScope").onclick = () => {
+  const items = getScopedItems(currentScope);
+  if (!confirm(`确定要清除当前分组（${items.length} 词）的“已掌握”记录吗？`)) return;
+  items.forEach(x => { delete state.mastered[x.id]; });
+  saveState();
+  initSession(false);
+  renderStats();
+  showToast("已重置当前分组进度");
+};
+
+// Boot
+applyTheme();
+initSession(false);
+renderStats();
+</script>
+</body>
+</html>

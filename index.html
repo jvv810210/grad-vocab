@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16a37f">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1160,19 +1161,25 @@ function speak(text) {
   stopSpeech();
   const sid = speechSessionId;
 
-  const type = state.settings.accent === "en-US" ? 2 : 1; // 1=UK, 2=US
+  const isUS = state.settings.accent === "en-US";
+  const youdaoType = isUS ? 2 : 1; // 1=UK, 2=US
+  const baiduLan = isUS ? "en" : "uk";
   const wordCount = cleaned.split(/\s+/).length;
   const isSentence = wordCount > 3 || cleaned.length > 30;
-  const chunks = isSentence ? splitIntoChunks(cleaned, 85) : [cleaned];
+  const chunks = isSentence ? splitIntoChunks(cleaned, 170) : [cleaned];
   let idx = 0;
 
-  const playChunk = (useFallbackParam = false) => {
+  const buildUrl = (chunk, fallback) => {
+    if (!isSentence && !fallback) {
+      return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunk)}&type=${youdaoType}`;
+    }
+    return `https://fanyi.baidu.com/gettts?lan=${baiduLan}&text=${encodeURIComponent(chunk)}&spd=3&source=web`;
+  };
+
+  const playChunk = (useFallback = false) => {
     if (sid !== speechSessionId || idx >= chunks.length) return;
     const chunk = chunks[idx];
-    const query = isSentence && !useFallbackParam
-      ? `audio=${encodeURIComponent(chunk)}&le=eng`
-      : `audio=${encodeURIComponent(chunk)}&type=${type}`;
-    sharedAudio.src = `https://dict.youdao.com/dictvoice?${query}`;
+    sharedAudio.src = buildUrl(chunk, useFallback);
 
     sharedAudio.onended = () => {
       if (sid !== speechSessionId) return;
@@ -1181,7 +1188,7 @@ function speak(text) {
     };
     sharedAudio.onerror = () => {
       if (sid !== speechSessionId) return;
-      if (isSentence && !useFallbackParam) {
+      if (!isSentence && !useFallback) {
         playChunk(true);
       } else {
         speakOfflineFallback(cleaned);
@@ -1192,7 +1199,7 @@ function speak(text) {
     if (p && typeof p.catch === "function") {
       p.catch(() => {
         if (sid !== speechSessionId) return;
-        if (isSentence && !useFallbackParam) {
+        if (!isSentence && !useFallback) {
           playChunk(true);
         } else {
           speakOfflineFallback(cleaned);

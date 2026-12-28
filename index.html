@@ -4,49 +4,55 @@
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#16a37f">
+<meta name="theme-color" content="#17594a">
 <meta name="mobile-web-app-capable" content="yes">
 <title>卓越研究生英语（人文篇）背词 &amp; 难句翻译</title>
 <style>
   :root {
-    --bg: #f4f7f6;
-    --surface: #ffffff;
-    --surface-2: #edf3f1;
-    --text: #1c2826;
-    --text-sub: #5c6e6a;
-    --text-muted: #8a9b97;
-    --border: #e1eae7;
-    --primary: #16a37f;
-    --primary-dark: #118466;
-    --primary-soft: rgba(22, 163, 127, 0.12);
-    --warn: #e69519;
-    --warn-soft: rgba(230, 149, 25, 0.13);
-    --danger: #e05252;
-    --danger-soft: rgba(224, 82, 82, 0.12);
-    --blue: #2b7de9;
-    --blue-soft: rgba(43, 125, 233, 0.12);
-    --shadow: 0 8px 24px rgba(17, 45, 38, 0.07);
-    --radius: 18px;
+    --bg: #f5efe3;
+    --surface: #fffdf6;
+    --surface-2: #f0e8d8;
+    --text: #24312b;
+    --text-sub: #5d6a61;
+    --text-muted: #8d9484;
+    --border: #e2d8c3;
+    --primary: #17594a;
+    --primary-dark: #0f4236;
+    --primary-soft: rgba(23, 89, 74, 0.10);
+    --warn: #96650a;
+    --warn-soft: rgba(196, 138, 28, 0.14);
+    --danger: #b3402a;
+    --danger-soft: rgba(179, 64, 42, 0.10);
+    --blue: #2f5d8a;
+    --blue-soft: rgba(47, 93, 138, 0.11);
+    --gold: #b98a2f;
+    --seal: #b3402a;
+    --nav-bg: rgba(255, 252, 244, 0.88);
+    --shadow: 0 14px 34px rgba(74, 58, 28, 0.10), 0 2px 8px rgba(74, 58, 28, 0.06);
+    --radius: 20px;
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
   [data-theme="dark"] {
-    --bg: #101716;
-    --surface: #182220;
-    --surface-2: #202d2a;
-    --text: #ebf2f0;
-    --text-sub: #a6b7b3;
-    --text-muted: #728580;
-    --border: #273733;
-    --primary: #20b890;
-    --primary-dark: #189674;
-    --primary-soft: rgba(32, 184, 144, 0.16);
-    --warn: #f0a738;
-    --warn-soft: rgba(240, 167, 56, 0.16);
-    --danger: #ef6a6a;
-    --danger-soft: rgba(239, 106, 106, 0.16);
-    --blue: #5fa0f5;
-    --blue-soft: rgba(95, 160, 245, 0.16);
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --bg: #111613;
+    --surface: #1b221e;
+    --surface-2: #242e28;
+    --text: #f0ead9;
+    --text-sub: #b3b8a6;
+    --text-muted: #7e8778;
+    --border: #2e3a32;
+    --primary: #3fae8d;
+    --primary-dark: #2c8a6e;
+    --primary-soft: rgba(63, 174, 141, 0.16);
+    --warn: #e0aa4e;
+    --warn-soft: rgba(224, 170, 78, 0.15);
+    --danger: #e07a5f;
+    --danger-soft: rgba(224, 122, 95, 0.14);
+    --blue: #7aa7d9;
+    --blue-soft: rgba(122, 167, 217, 0.15);
+    --gold: #cfa14e;
+    --seal: #c6533a;
+    --nav-bg: rgba(24, 31, 27, 0.88);
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
   }
   * {
     box-sizing: border-box;
@@ -486,6 +492,12 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
+  .btn-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .btn-grid-4 .act-btn { padding: 13px 2px; font-size: 14px; }
   .act-btn {
     border: none;
     border-radius: 14px;
@@ -517,6 +529,14 @@
   .act-forgot {
     background: var(--danger-soft);
     color: var(--danger);
+  }
+  .act-graduated {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .badge.due {
+    background: var(--blue-soft);
+    color: var(--blue);
   }
   .act-next {
     background: var(--primary);
@@ -658,7 +678,7 @@
   }
   .stat-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-bottom: 14px;
   }
@@ -790,6 +810,18 @@
   .nav-item .nav-ic { font-size: 18px; line-height: 1.1; }
   .nav-item.active { color: var(--primary); }
 
+  .sprint-banner {
+    margin: 10px 16px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .sprint-banner:empty { display: none; }
+
   /* Toast */
   .toast {
     position: fixed;
@@ -811,14 +843,302 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  /* ===== 人文书房 · Editorial design layer ===== */
+  :root {
+    --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+    --serif-cn: "Songti SC", "STSong", "SimSun", Georgia, serif;
+  }
+  body {
+    background:
+      radial-gradient(560px 320px at 110% -60px, rgba(185, 138, 47, 0.16), transparent 65%),
+      radial-gradient(520px 360px at -120px 12%, rgba(23, 89, 74, 0.13), transparent 65%),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(120, 100, 60, 0.045) 31px 32px),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  [data-theme="dark"] body {
+    background:
+      radial-gradient(560px 320px at 110% -60px, rgba(207, 161, 78, 0.10), transparent 65%),
+      radial-gradient(520px 360px at -120px 12%, rgba(63, 174, 141, 0.10), transparent 65%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  .topbar {
+    padding: 14px 16px 10px;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .brand { flex-direction: row; align-items: center; gap: 11px; }
+  .brand-seal {
+    flex-shrink: 0;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    writing-mode: vertical-rl;
+    background: linear-gradient(145deg, #c6533a, var(--seal));
+    color: #fff6e8;
+    font-family: var(--serif-cn);
+    font-size: 15px; font-weight: 700; letter-spacing: 3px;
+    border-radius: 8px;
+    transform: rotate(-4deg);
+    box-shadow: 0 5px 14px rgba(179, 64, 42, 0.35), inset 0 0 0 1.5px rgba(255, 246, 232, 0.55);
+  }
+  .brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .brand-eyebrow {
+    font-size: 8.5px; font-weight: 700;
+    letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .brand-title {
+    font-family: var(--serif-cn);
+    font-size: 17px; font-weight: 700; letter-spacing: 0.06em;
+    margin-top: 1px;
+  }
+  .brand-sub { font-size: 11px; letter-spacing: 0.02em; }
+  .icon-btn {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    box-shadow: 0 2px 8px rgba(74, 58, 28, 0.08);
+  }
+  .icon-btn.active { background: var(--primary); color: #fdf6e3; }
+
+  .chip {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    padding: 7px 13px;
+    box-shadow: 0 1px 5px rgba(74, 58, 28, 0.06);
+  }
+  .chip.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: transparent;
+    color: #fdf6e3;
+    box-shadow: 0 6px 16px rgba(23, 89, 74, 0.30);
+  }
+
+  .view { padding-bottom: calc(102px + var(--safe-bottom)); }
+
+  .sprint-banner {
+    margin: 4px 0 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #123f33, var(--primary) 62%, #1d6a54);
+    color: #f7efdb;
+    border: 1px solid rgba(207, 161, 78, 0.45);
+    box-shadow: 0 12px 26px rgba(15, 66, 54, 0.28);
+    font-size: 13.5px;
+  }
+  .sprint-banner::before {
+    content: "Exam Sprint · 考前冲刺";
+    display: block;
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 0.30em; text-transform: uppercase;
+    color: #e8c87e;
+    margin-bottom: 4px;
+  }
+
+  .progress-meta { letter-spacing: 0.04em; }
+  .progress-track { height: 7px; background: color-mix(in srgb, var(--surface-2) 78%, var(--border)); }
+  .progress-fill { background: linear-gradient(90deg, var(--gold), var(--primary)); }
+
+  /* unit theme colours: 语言/诗歌/音乐/蝴蝶/乡村 */
+  .unit-1 { --unit: #3d5a99; --unit-soft: rgba(61, 90, 153, 0.11); }
+  .unit-2 { --unit: #7c4a7a; --unit-soft: rgba(124, 74, 122, 0.11); }
+  .unit-3 { --unit: #a86f14; --unit-soft: rgba(168, 111, 20, 0.12); }
+  .unit-4 { --unit: #177e7a; --unit-soft: rgba(23, 126, 122, 0.11); }
+  .unit-5 { --unit: #4a7c3a; --unit-soft: rgba(74, 124, 58, 0.11); }
+  [data-theme="dark"] .unit-1 { --unit: #8aa8dd; }
+  [data-theme="dark"] .unit-2 { --unit: #c49ac2; }
+  [data-theme="dark"] .unit-3 { --unit: #dfae55; }
+  [data-theme="dark"] .unit-4 { --unit: #5fc4be; }
+  [data-theme="dark"] .unit-5 { --unit: #93c47d; }
+
+  .word-card {
+    --unit: var(--primary);
+    --unit-soft: var(--primary-soft);
+    border-radius: 24px;
+    padding: 22px 20px 22px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--unit-soft) 55%, transparent), transparent 42%),
+      var(--surface);
+    box-shadow: var(--shadow), inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent);
+    animation: cardIn 0.28s ease;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--unit), var(--gold));
+  }
+  .word-card::after {
+    content: attr(data-letter);
+    position: absolute; right: 2px; top: 26px;
+    font-family: var(--serif);
+    font-size: 168px; font-weight: 700; line-height: 1;
+    color: var(--unit); opacity: 0.07;
+    pointer-events: none;
+  }
+  .word-card > * { position: relative; z-index: 1; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .badge {
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+  .badge.due, .badge.textbook { background: var(--unit-soft, var(--blue-soft)); color: var(--unit, var(--blue)); border-color: transparent; }
+  .mini-btn { border-radius: 999px; background: color-mix(in srgb, var(--surface-2) 82%, transparent); }
+
+  .word-hero { padding: 22px 4px 18px; }
+  .word-text {
+    font-family: var(--serif);
+    font-size: clamp(36px, 11vw, 46px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .word-text.long { font-size: clamp(26px, 8vw, 32px); }
+  .phonetic-row {
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+    padding: 7px 16px;
+  }
+  .phonetic { font-family: var(--serif); font-size: 15px; }
+  .speak-tag { color: var(--gold); }
+
+  .sent-en {
+    font-family: var(--serif);
+    font-size: 19px; line-height: 1.72; font-weight: 500;
+  }
+  .sent-en mark, .example-en mark {
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 38%, transparent) 62%);
+    color: inherit; font-weight: 700;
+    border-bottom: none; padding: 0 1px;
+  }
+
+  .reveal-box { border-top: 1px solid var(--border); }
+  .meaning-block {
+    background: var(--unit-soft, var(--primary-soft));
+    border-left: 3px solid var(--unit, var(--primary));
+    border-radius: 4px 14px 14px 4px;
+  }
+  .meaning-label { letter-spacing: 0.18em; color: var(--unit, var(--primary)); }
+  .meaning-text { font-family: var(--serif-cn); font-size: 17px; }
+  .example-block {
+    background: transparent;
+    border: 1px dashed color-mix(in srgb, var(--gold) 50%, var(--border));
+    border-radius: 14px;
+  }
+  .example-en { font-family: var(--serif); font-size: 16px; line-height: 1.66; }
+  .example-zh { line-height: 1.65; }
+  .hint-placeholder { font-family: var(--serif-cn); letter-spacing: 0.08em; }
+  .hint-placeholder::before {
+    content: "✦";
+    display: block;
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .act-btn {
+    border-radius: 16px;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 14px rgba(74, 58, 28, 0.08);
+  }
+  .act-btn small { letter-spacing: 0.06em; }
+  .act-know { background: linear-gradient(140deg, var(--primary), var(--primary-dark)); color: #fdf6e3; }
+  .act-fuzzy { border-color: color-mix(in srgb, var(--warn) 38%, transparent); }
+  .act-forgot { border-color: color-mix(in srgb, var(--danger) 32%, transparent); }
+  .act-graduated {
+    background: linear-gradient(140deg, #2c3a35, #16211c);
+    color: #e8c87e;
+    border-color: rgba(207, 161, 78, 0.5);
+  }
+  [data-theme="dark"] .act-graduated { background: linear-gradient(140deg, #3a4a41, #22302a); }
+  .act-next { background: linear-gradient(140deg, var(--primary), var(--primary-dark)); color: #fdf6e3; }
+
+  .done-card { border-radius: 24px; }
+  .done-card h2 { font-family: var(--serif-cn); letter-spacing: 0.04em; }
+
+  .mode-switch { border-radius: 999px; padding: 4px; }
+  .mode-btn { border-radius: 999px; }
+  .mode-btn.active { color: var(--primary); box-shadow: 0 3px 10px rgba(74, 58, 28, 0.10); }
+
+  .search-input { border-radius: 999px; padding: 12px 18px; background: var(--surface); }
+  .list-item {
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(74, 58, 28, 0.05);
+  }
+  .list-word { font-family: var(--serif); font-size: 18px; }
+  .list-meaning { font-family: var(--serif-cn); }
+  .status-dot { border-radius: 999px; }
+
+  .panel { border-radius: 20px; box-shadow: 0 6px 20px rgba(74, 58, 28, 0.06); }
+  .panel-title {
+    font-family: var(--serif-cn);
+    font-size: 15px; letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-title::before {
+    content: "";
+    width: 4px; height: 15px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--seal));
+  }
+  .stat-box {
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 55%, transparent));
+    border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    padding: 13px 6px;
+  }
+  .stat-num { font-family: var(--serif); font-size: 23px; }
+  .btn-outline { border-radius: 999px; }
+  .backup-box { border-radius: 14px; }
+
+  .bottom-nav {
+    width: calc(100% - 24px);
+    max-width: 536px;
+    bottom: calc(10px + var(--safe-bottom));
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border-radius: 24px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 16px 36px rgba(50, 40, 18, 0.18);
+    padding: 6px;
+  }
+  .nav-item { border-radius: 18px; padding: 6px 0 5px; transition: all 0.18s; }
+  .nav-item .nav-ic {
+    font-family: var(--serif-cn);
+    font-size: 17px; font-weight: 700; line-height: 1.25;
+  }
+  .nav-item.active {
+    background: linear-gradient(140deg, var(--primary), var(--primary-dark));
+    color: #fdf6e3;
+    box-shadow: 0 6px 16px rgba(23, 89, 74, 0.32);
+  }
+  .toast { bottom: calc(102px + var(--safe-bottom)); background: rgba(22, 33, 28, 0.94); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .word-card, .reveal-box { animation: none; }
+    * { transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-title">卓越研究生英语 · 人文篇</div>
-      <div class="brand-sub" id="topSubtitle">Reading A · Units 1–5（231 词）</div>
+      <div class="brand-seal" aria-hidden="true">人文</div>
+      <div class="brand-text">
+        <div class="brand-eyebrow">Graduate English · Humanities</div>
+        <div class="brand-title">卓越研究生英语 · 人文篇</div>
+        <div class="brand-sub" id="topSubtitle">Reading A · Units 1–5（231 词）</div>
+      </div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="btnShuffle" title="乱序/顺序切换">顺序</button>
@@ -828,6 +1148,7 @@
 
   <!-- Scope bar for vocab & list -->
   <div class="filter-bar" id="scopeBar">
+    <button class="chip" data-scope="due" id="chipDue">今日复习 (0)</button>
     <button class="chip active" data-scope="all">全部 (231)</button>
     <button class="chip" data-scope="u1">Unit 1</button>
     <button class="chip" data-scope="u2">Unit 2</button>
@@ -836,6 +1157,7 @@
     <button class="chip" data-scope="u5">Unit 5</button>
     <button class="chip" data-scope="phrases">仅短语 (12)</button>
     <button class="chip" data-scope="starred">生词本</button>
+    <button class="chip" data-scope="mistakes" id="chipMistakes">易错本 (0)</button>
   </div>
 
   <!-- Scope bar for sentence translation -->
@@ -846,11 +1168,13 @@
     <button class="chip" data-sscope="u3">Unit 3 (7)</button>
     <button class="chip" data-sscope="u4">Unit 4 (8)</button>
     <button class="chip" data-sscope="u5">Unit 5 (8)</button>
+    <button class="chip" data-sscope="due" id="chipSentDue">今日复习 (0)</button>
     <button class="chip" data-sscope="starred">收藏难句</button>
   </div>
 
   <!-- VIEW 1: VOCAB STUDY -->
   <main class="view active" id="viewStudy">
+    <div class="sprint-banner" id="sprintBanner"></div>
     <div class="progress-wrap">
       <div class="progress-meta">
         <span id="progText">本轮进度：<strong>0 / 0</strong></span>
@@ -865,6 +1189,7 @@
 
   <!-- VIEW 2: SENTENCE TRANSLATION (EN -> ZH) -->
   <section class="view" id="viewSentences">
+    <div class="sprint-banner" id="sentSprintBanner"></div>
     <div class="mode-switch" id="sentModeSwitch">
       <button class="mode-btn active" data-smode="core">核心 38 句（含 U5）</button>
       <button class="mode-btn" data-smode="full">全文逐句（U1–4 · 121 组）</button>
@@ -902,12 +1227,20 @@
       <h3 class="panel-title">学习总览</h3>
       <div class="stat-grid">
         <div class="stat-box">
-          <div class="stat-num" id="statMastered">0</div>
-          <div class="stat-label">已背单词</div>
+          <div class="stat-num" id="statGraduated">0</div>
+          <div class="stat-label">已背会</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statDue">0</div>
+          <div class="stat-label">今日待复习</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statReviewing">0</div>
+          <div class="stat-label">复习中</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="statRemaining">231</div>
-          <div class="stat-label">待背单词</div>
+          <div class="stat-label">待背新词</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="statSentMastered">0/30</div>
@@ -939,15 +1272,29 @@
       </div>
       <div class="setting-row">
         <div class="setting-info">
-          <strong>点「认识」直接切下一词</strong>
+          <strong>点「认识 / 已背会」直接切下一词</strong>
           <span>关闭时先展示释义确认，再点「下一个」</span>
         </div>
         <label class="switch"><input type="checkbox" id="optQuickNext"><span class="slider"></span></label>
       </div>
       <div class="setting-row">
         <div class="setting-info">
+          <strong>考试冲刺模式</strong>
+          <span>按考试日自动算每日新词/难句配额，考前最后 2 天停新词只清仓复习</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSprint"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>考试日期</strong>
+          <span>冲刺计划和间隔复习都以这一天为终点</span>
+        </div>
+        <input type="date" id="optExamDate" class="btn-outline" style="font: inherit;">
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
           <strong>只刷未掌握内容</strong>
-          <span>开启后背词与难句均自动跳过已掌握项</span>
+          <span>开启后背词只刷新词和到期复习（艾宾浩斯间隔 1/2/4/7/15/30 天），已背会的词永不出现</span>
         </div>
         <label class="switch"><input type="checkbox" id="optOnlyUnmastered"><span class="slider"></span></label>
       </div>
@@ -967,19 +1314,19 @@
 
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="study">
-      <span class="nav-ic">📖</span>
+      <span class="nav-ic">词</span>
       <span>背单词</span>
     </button>
     <button class="nav-item" data-tab="sentences">
-      <span class="nav-ic">📝</span>
+      <span class="nav-ic">句</span>
       <span>难句翻译</span>
     </button>
     <button class="nav-item" data-tab="list">
-      <span class="nav-ic">📑</span>
+      <span class="nav-ic">表</span>
       <span>词表速览</span>
     </button>
     <button class="nav-item" data-tab="stats">
-      <span class="nav-ic">⚙️</span>
+      <span class="nav-ic">设</span>
       <span>统计设置</span>
     </button>
   </nav>
@@ -994,40 +1341,354 @@ const FULL_SENTENCES = [{"id":"f1_01","unit":1,"para":"Para. 1","en":"Humans com
 
 const STORAGE_KEY = "grad_eng_humanities_u1_u5_v1";
 
+const REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30]; // 艾宾浩斯间隔复习（天）
+
+function todayStr(offsetDays = 0) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + offsetDays);
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function formatDateLabel(s) {
+  if (!s) return "";
+  const parts = String(s).split("-");
+  return parts.length === 3 ? `${Number(parts[1])}月${Number(parts[2])}日` : String(s);
+}
+
 const defaultState = {
   mastered: {},
+  graduated: {},
+  review: {},
   starred: {},
   mistakes: {},
   sentMastered: {},
+  sentGraduated: {},
+  sentReview: {},
   sentStarred: {},
   sentMistakes: {},
+  daily: null,
   settings: {
     theme: "light",
     shuffle: false,
     autoSpeak: false,
     accent: "en-GB",
     quickNext: false,
-    onlyUnmastered: true
+    onlyUnmastered: true,
+    sprint: true,
+    examDate: "2027-01-06"
   }
 };
+
+function normalizeState(parsed) {
+  parsed = parsed || {};
+  const s = {
+    mastered: parsed.mastered || {},
+    graduated: parsed.graduated || {},
+    review: parsed.review || {},
+    starred: parsed.starred || {},
+    mistakes: parsed.mistakes || {},
+    sentMastered: parsed.sentMastered || {},
+    sentGraduated: parsed.sentGraduated || {},
+    sentReview: parsed.sentReview || {},
+    sentStarred: parsed.sentStarred || {},
+    sentMistakes: parsed.sentMistakes || {},
+    daily: parsed.daily || null,
+    settings: Object.assign({}, defaultState.settings, parsed.settings || {})
+  };
+  // 旧版只有 mastered、没有 graduated/review：旧已掌握默认转为「已背会」，继续隐藏不涌回
+  if (!parsed.graduated && !parsed.review) {
+    Object.keys(s.mastered).forEach(id => {
+      if (s.mastered[id]) s.graduated[id] = true;
+    });
+  }
+  Object.keys(s.graduated).forEach(id => {
+    if (s.graduated[id]) {
+      s.mastered[id] = true;
+      delete s.review[id];
+    } else {
+      delete s.graduated[id];
+    }
+  });
+  Object.keys(s.review).forEach(id => {
+    const r = s.review[id];
+    if (!r || typeof r !== "object" || !r.nextAt) {
+      delete s.review[id];
+      return;
+    }
+    r.stage = Math.max(0, Math.min(REVIEW_INTERVALS.length, Number(r.stage) || 0));
+    r.lapses = Number(r.lapses) || 0;
+    if (r.stage > 0) s.mastered[id] = true;
+  });
+  // 难句同理：旧版 sentMastered 转为已背会
+  if (!parsed.sentGraduated && !parsed.sentReview) {
+    Object.keys(s.sentMastered).forEach(id => {
+      if (s.sentMastered[id]) s.sentGraduated[id] = true;
+    });
+  }
+  Object.keys(s.sentGraduated).forEach(id => {
+    if (s.sentGraduated[id]) {
+      s.sentMastered[id] = true;
+      delete s.sentReview[id];
+    } else {
+      delete s.sentGraduated[id];
+    }
+  });
+  Object.keys(s.sentReview).forEach(id => {
+    const r = s.sentReview[id];
+    if (!r || typeof r !== "object" || !r.nextAt) {
+      delete s.sentReview[id];
+      return;
+    }
+    r.stage = Math.max(0, Math.min(REVIEW_INTERVALS.length, Number(r.stage) || 0));
+    r.lapses = Number(r.lapses) || 0;
+    if (r.stage > 0) s.sentMastered[id] = true;
+  });
+  return s;
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return JSON.parse(JSON.stringify(defaultState));
-    const parsed = JSON.parse(raw);
-    return {
-      mastered: parsed.mastered || {},
-      starred: parsed.starred || {},
-      mistakes: parsed.mistakes || {},
-      sentMastered: parsed.sentMastered || {},
-      sentStarred: parsed.sentStarred || {},
-      sentMistakes: parsed.sentMistakes || {},
-      settings: Object.assign({}, defaultState.settings, parsed.settings || {})
-    };
+    return normalizeState(JSON.parse(raw));
   } catch (e) {
     return JSON.parse(JSON.stringify(defaultState));
   }
+}
+
+function isGraduated(id) {
+  return !!(state.graduated && state.graduated[id]);
+}
+
+function getReview(id) {
+  return state.review ? state.review[id] : null;
+}
+
+function isDueReview(id) {
+  const r = getReview(id);
+  return !!r && !isGraduated(id) && !!r.nextAt && r.nextAt <= todayStr();
+}
+
+function dueReviewItems() {
+  return VOCAB.filter(x => isDueReview(x.id))
+    .sort((a, b) => String(getReview(a.id).nextAt).localeCompare(String(getReview(b.id).nextAt)));
+}
+
+function updateDueChip() {
+  const chip = document.getElementById("chipDue");
+  if (chip) chip.textContent = `今日复习 (${dueReviewItems().length})`;
+  const mChip = document.getElementById("chipMistakes");
+  if (mChip) mChip.textContent = `易错本 (${mistakeItems().length})`;
+  const sChip = document.getElementById("chipSentDue");
+  if (sChip) sChip.textContent = `今日复习 (${dueSentItems().length})`;
+}
+
+function mistakeItems() {
+  return VOCAB
+    .filter(x => (state.mistakes[x.id] || 0) > 0 && !isGraduated(x.id))
+    .sort((a, b) => (state.mistakes[b.id] || 0) - (state.mistakes[a.id] || 0));
+}
+
+// ---------- 考试冲刺 ----------
+function parseDateStr(s) {
+  const [y, m, d] = String(s).split("-").map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+function addDaysStr(s, offset) {
+  const d = parseDateStr(s);
+  d.setDate(d.getDate() + offset);
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function daysBetween(a, b) {
+  return Math.round((parseDateStr(b) - parseDateStr(a)) / 86400000);
+}
+function sprintOn() {
+  return !!(state.settings.sprint && state.settings.examDate && state.settings.examDate >= todayStr());
+}
+function examDaysLeft() {
+  return sprintOn() ? daysBetween(todayStr(), state.settings.examDate) : null;
+}
+// 新词截止日 = 考试前 3 天（如 1/6 考，新词学到 1/3，1/4-1/5 清仓）
+function newStudyDaysLeft() {
+  if (!sprintOn()) return null;
+  const deadline = addDaysStr(state.settings.examDate, -3);
+  return todayStr() <= deadline ? daysBetween(todayStr(), deadline) + 1 : 0;
+}
+function ensureDaily() {
+  if (!state.daily || state.daily.date !== todayStr()) {
+    state.daily = { date: todayStr(), newWords: {}, newSents: {}, wordTarget: null, sentTarget: null };
+  }
+  if (!state.daily.newWords) state.daily.newWords = {};
+  if (!state.daily.newSents) state.daily.newSents = {};
+  return state.daily;
+}
+function markDailyNew(kind, id, wasNew) {
+  if (wasNew) ensureDaily()[kind][id] = true;
+}
+function sprintInfo() {
+  if (!sprintOn()) return null;
+  const daily = ensureDaily();
+  const days = newStudyDaysLeft();
+  const remainingWords = VOCAB.filter(x => !isGraduated(x.id) && !getReview(x.id)).length;
+  const remainingSents = CORE_SENTENCES.filter(s => !isSentGraduated(s.id) && !getSentReview(s.id)).length;
+  if (daily.wordTarget == null) {
+    daily.wordTarget = days > 0
+      ? Object.keys(daily.newWords).length + Math.ceil(remainingWords / days)
+      : Object.keys(daily.newWords).length;
+  }
+  if (daily.sentTarget == null) {
+    daily.sentTarget = days > 0
+      ? Object.keys(daily.newSents).length + Math.ceil(remainingSents / days)
+      : Object.keys(daily.newSents).length;
+  }
+  return {
+    daysLeft: examDaysLeft(),
+    newDaysLeft: days,
+    wordDone: Object.keys(daily.newWords).length,
+    wordTarget: daily.wordTarget,
+    sentDone: Object.keys(daily.newSents).length,
+    sentTarget: daily.sentTarget,
+    dueWords: dueReviewItems().length,
+    dueSents: dueSentItems().length
+  };
+}
+function updateSprintBanner() {
+  const info = sprintInfo();
+  const text = !info ? "" : info.daysLeft === 0
+    ? "🎯 今天考试，加油！考前只看易错本和生词本。"
+    : info.newDaysLeft > 0
+      ? `🎯 距考试还有 ${info.daysLeft} 天 · 今日任务：复习 ${info.dueWords} 词 · 新词 ${info.wordDone}/${info.wordTarget} · 核心难句 ${info.sentDone}/${info.sentTarget}（到期 ${info.dueSents} 句）`
+      : `🔥 考前清仓（距考试 ${info.daysLeft} 天）：停新词，只刷到期复习 ${info.dueWords} 词、易错本和生词本 · 难句到期 ${info.dueSents} 句`;
+  ["sprintBanner", "sentSprintBanner"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  });
+}
+// 冲刺期把复习日期压到考前；allowExamDay 时最晚排到考试当天早上
+function capNextAt(dateStr, allowExamDay = false) {
+  if (!sprintOn()) return dateStr;
+  const cap = allowExamDay ? state.settings.examDate : addDaysStr(state.settings.examDate, -1);
+  return dateStr > cap ? cap : dateStr;
+}
+
+// 点「认识」：推进一个阶段；走完 30 天间隔后再认识，自动毕业（已背会）
+function scheduleKnow(item) {
+  const r = getReview(item.id);
+  const stage = r ? (Number(r.stage) || 0) : 0;
+  if (stage >= REVIEW_INTERVALS.length) {
+    markGraduated(item);
+    return { graduated: true };
+  }
+  const interval = REVIEW_INTERVALS[stage];
+  const nextAt = capNextAt(todayStr(interval));
+  if (nextAt <= todayStr()) {
+    // 考前最后一刷还认识，直接毕业
+    markGraduated(item);
+    return { graduated: true };
+  }
+  state.review[item.id] = {
+    stage: stage + 1,
+    nextAt,
+    lastAt: todayStr(),
+    lapses: r ? (r.lapses || 0) : 0
+  };
+  state.mastered[item.id] = true;
+  return { interval: daysBetween(todayStr(), nextAt), nextAt };
+}
+
+// 点「模糊」：阶段退一档，明天复习
+function scheduleFuzzy(item) {
+  const r = getReview(item.id);
+  const stage = r ? Math.max(0, (Number(r.stage) || 0) - 1) : 0;
+  state.review[item.id] = {
+    stage,
+    nextAt: capNextAt(todayStr(1), true),
+    lastAt: todayStr(),
+    lapses: r ? (r.lapses || 0) : 0
+  };
+  if (stage > 0) state.mastered[item.id] = true;
+  else delete state.mastered[item.id];
+}
+
+// 点「不认识」：阶段清零，明天重新复习（本轮还会回炉）
+function scheduleForgot(item) {
+  const r = getReview(item.id);
+  state.review[item.id] = {
+    stage: 0,
+    nextAt: capNextAt(todayStr(1), true),
+    lastAt: todayStr(),
+    lapses: (r ? (r.lapses || 0) : 0) + 1
+  };
+  delete state.mastered[item.id];
+  delete state.graduated[item.id];
+}
+
+// 点「已背会」：永久隐藏，只在词表「已掌握」里能恢复
+function markGraduated(item) {
+  state.graduated[item.id] = true;
+  state.mastered[item.id] = true;
+  delete state.review[item.id];
+}
+
+// ---------- 难句间隔复习（与单词同一套间隔） ----------
+function isSentGraduated(id) {
+  return !!(state.sentGraduated && state.sentGraduated[id]);
+}
+function getSentReview(id) {
+  return state.sentReview ? state.sentReview[id] : null;
+}
+function isDueSentReview(id) {
+  const r = getSentReview(id);
+  return !!r && !isSentGraduated(id) && !!r.nextAt && r.nextAt <= todayStr();
+}
+function dueSentItems() {
+  return CORE_SENTENCES.concat(FULL_SENTENCES)
+    .filter(s => isDueSentReview(s.id))
+    .sort((a, b) => String(getSentReview(a.id).nextAt).localeCompare(String(getSentReview(b.id).nextAt)));
+}
+function markSentGraduated(item) {
+  state.sentGraduated[item.id] = true;
+  state.sentMastered[item.id] = true;
+  delete state.sentReview[item.id];
+}
+function scheduleSentKnow(item) {
+  const r = getSentReview(item.id);
+  const stage = r ? (Number(r.stage) || 0) : 0;
+  if (stage >= REVIEW_INTERVALS.length) {
+    markSentGraduated(item);
+    return { graduated: true };
+  }
+  const nextAt = capNextAt(todayStr(REVIEW_INTERVALS[stage]));
+  if (nextAt <= todayStr()) {
+    markSentGraduated(item);
+    return { graduated: true };
+  }
+  state.sentReview[item.id] = {
+    stage: stage + 1, nextAt, lastAt: todayStr(), lapses: r ? (r.lapses || 0) : 0
+  };
+  state.sentMastered[item.id] = true;
+  return { interval: daysBetween(todayStr(), nextAt), nextAt };
+}
+function scheduleSentFuzzy(item) {
+  const r = getSentReview(item.id);
+  const stage = r ? Math.max(0, (Number(r.stage) || 0) - 1) : 0;
+  state.sentReview[item.id] = {
+    stage, nextAt: capNextAt(todayStr(1), true), lastAt: todayStr(), lapses: r ? (r.lapses || 0) : 0
+  };
+  if (stage > 0) state.sentMastered[item.id] = true;
+  else delete state.sentMastered[item.id];
+}
+function scheduleSentForgot(item) {
+  const r = getSentReview(item.id);
+  state.sentReview[item.id] = {
+    stage: 0, nextAt: capNextAt(todayStr(1), true), lastAt: todayStr(),
+    lapses: (r ? (r.lapses || 0) : 0) + 1
+  };
+  delete state.sentMastered[item.id];
+  delete state.sentGraduated[item.id];
 }
 
 function saveState() {
@@ -1223,6 +1884,8 @@ function shuffleArr(arr) {
 
 // ==================== VOCAB MODULE ====================
 function getScopedItems(scope) {
+  if (scope === "due") return dueReviewItems();
+  if (scope === "mistakes") return mistakeItems();
   if (scope === "all") return VOCAB.slice();
   if (scope === "phrases") return VOCAB.filter(x => x.type === "phrase");
   if (scope === "starred") return VOCAB.filter(x => state.starred[x.id]);
@@ -1234,12 +1897,34 @@ function getScopedItems(scope) {
 }
 
 function initSession(forceAllInScope = false) {
-  let pool = getScopedItems(currentScope);
-  if (state.settings.onlyUnmastered && !forceAllInScope && currentScope !== "starred") {
-    pool = pool.filter(x => !state.mastered[x.id]);
+  // 已背会（graduated）永远不进刷词队列，包括生词本和「再刷一遍全部」
+  let pool = getScopedItems(currentScope).filter(x => !isGraduated(x.id));
+  const manualScope = currentScope === "starred" || currentScope === "mistakes";
+  if (sprintOn() && !forceAllInScope && currentScope === "all") {
+    // 冲刺：到期复习全刷 + 今日新词配额；考前清仓期只刷复习/易错/生词
+    const info = sprintInfo();
+    const duePool = pool.filter(x => isDueReview(x.id));
+    let restPool;
+    if (info.newDaysLeft > 0) {
+      const allowance = Math.max(0, info.wordTarget - info.wordDone);
+      restPool = pool.filter(x => !getReview(x.id)).slice(0, allowance);
+    } else {
+      restPool = pool.filter(x => !isDueReview(x.id) && ((state.mistakes[x.id] || 0) > 0 || state.starred[x.id]));
+    }
+    pool = duePool.concat(restPool);
+  } else if (state.settings.onlyUnmastered && !forceAllInScope && !manualScope) {
+    // 只刷新词 + 已到期的复习；未到期的艾宾浩斯复习词先不出现
+    pool = pool.filter(x => !getReview(x.id) || isDueReview(x.id));
   }
-  if (state.settings.shuffle) pool = shuffleArr(pool);
-  queue = pool.map(item => ({ item, isRetry: false }));
+  const due = pool.filter(x => isDueReview(x.id))
+    .sort((a, b) => String(getReview(a.id).nextAt).localeCompare(String(getReview(b.id).nextAt)));
+  const rest = pool.filter(x => !isDueReview(x.id));
+  const ordered = state.settings.shuffle
+    ? shuffleArr(due).concat(shuffleArr(rest))
+    : due.concat(rest);
+  queue = ordered.map(item => ({ item, isRetry: false }));
+  pool = ordered;
+  updateDueChip();
   sessionPassed = new Set();
   sessionTotal = pool.length;
   historyStack = [];
@@ -1263,7 +1948,11 @@ function updateSubtitle() {
     }
     return;
   }
-  if (currentScope.startsWith("u")) {
+  if (currentScope === "due") {
+    el.textContent = `今日待复习（${dueReviewItems().length} 词）· 艾宾浩斯间隔复习`;
+  } else if (currentScope === "mistakes") {
+    el.textContent = `易错本（${mistakeItems().length} 词）· 按错的次数排序`;
+  } else if (currentScope.startsWith("u")) {
     const u = Number(currentScope.slice(1));
     el.textContent = `Unit ${u} · ${UNIT_META[u].title}`;
   } else if (currentScope === "phrases") {
@@ -1312,8 +2001,14 @@ function scheduleRetry(item) {
 function handleKnow() {
   if (!currentItem) return;
   const item = currentItem.item;
-  state.mastered[item.id] = true;
-  saveState();
+  if (!currentItem.isRetry) {
+    markDailyNew("newWords", item.id, !getReview(item.id) && !isGraduated(item.id));
+    const res = scheduleKnow(item);
+    saveState();
+    showToast(res.graduated
+      ? "🎓 30 天复习通过，已背会，不再出现"
+      : `已排复习：${res.interval} 天后（${formatDateLabel(res.nextAt)}）`);
+  }
   sessionPassed.add(item.id);
   if (state.settings.quickNext) {
     nextCard(true);
@@ -1323,8 +2018,41 @@ function handleKnow() {
   }
 }
 
+function handleGraduated() {
+  if (!currentItem) return;
+  const item = currentItem.item;
+  markDailyNew("newWords", item.id, !getReview(item.id) && !isGraduated(item.id));
+  markGraduated(item);
+  saveState();
+  queue = queue.filter(q => q.item.id !== item.id);
+  sessionPassed.add(item.id);
+  showToast("已标为已背会，不再出现（词表里可恢复）");
+  if (state.settings.quickNext) {
+    nextCard(true);
+  } else {
+    cardPhase = "reveal_graduated";
+    renderStudy();
+  }
+}
+
+function handleUndoGraduated() {
+  if (!currentItem) return;
+  const item = currentItem.item;
+  delete state.graduated[item.id];
+  delete state.mastered[item.id];
+  saveState();
+  sessionPassed.delete(item.id);
+  cardPhase = "front";
+  renderStudy();
+}
+
 function handleFuzzy() {
   if (!currentItem) return;
+  if (!currentItem.isRetry) {
+    markDailyNew("newWords", currentItem.item.id, !getReview(currentItem.item.id) && !isGraduated(currentItem.item.id));
+    scheduleFuzzy(currentItem.item);
+    saveState();
+  }
   cardPhase = "hint";
   renderStudy();
 }
@@ -1332,9 +2060,12 @@ function handleFuzzy() {
 function handleForgot() {
   if (!currentItem) return;
   const item = currentItem.item;
-  delete state.mastered[item.id];
-  state.mistakes[item.id] = (state.mistakes[item.id] || 0) + 1;
-  saveState();
+  if (!currentItem.isRetry) {
+    markDailyNew("newWords", item.id, !getReview(item.id) && !isGraduated(item.id));
+    scheduleForgot(item);
+    state.mistakes[item.id] = (state.mistakes[item.id] || 0) + 1;
+    saveState();
+  }
   sessionPassed.delete(item.id);
   scheduleRetry(item);
   cardPhase = "reveal_forgot";
@@ -1352,7 +2083,7 @@ function handleRecalledFromHint() {
 function handleUndoKnow() {
   if (!currentItem) return;
   const item = currentItem.item;
-  delete state.mastered[item.id];
+  scheduleForgot(item);
   state.mistakes[item.id] = (state.mistakes[item.id] || 0) + 1;
   saveState();
   sessionPassed.delete(item.id);
@@ -1387,21 +2118,24 @@ function renderStudy() {
   document.getElementById("progFill").style.width = `${pct}%`;
 
   if (!currentItem) {
-    const scopedAll = getScopedItems(currentScope);
+    const scopedAll = getScopedItems(currentScope).filter(x => !isGraduated(x.id));
     const isEmptyStarred = currentScope === "starred" && scopedAll.length === 0;
+    const isEmptyDue = currentScope === "due" && scopedAll.length === 0;
     stage.innerHTML = `
       <div class="done-card">
         <div class="done-icon">${isEmptyStarred ? "⭐" : "🎉"}</div>
-        <h2>${isEmptyStarred ? "生词本还是空的" : "本轮词库已全部过关！"}</h2>
+        <h2>${isEmptyStarred ? "生词本还是空的" : isEmptyDue ? "今日复习已完成！" : "本轮词库已全部过关！"}</h2>
         <p>${
           isEmptyStarred
             ? "背词时点击卡片右上角的星星，就可以把难记的词收进生词本集中刷。"
-            : `当前分组共 ${scopedAll.length} 词，已全部标熟或完成本轮回炉复习。`
+            : isEmptyDue
+              ? "没有到期的复习词了。未到期的会在到期那天自动出现在这里。"
+              : `当前分组还有 ${scopedAll.length} 词未背会；已背会的不再出现，未到期的复习词会在到期日出现。`
         }</p>
         <div class="done-actions">
           ${
-            !isEmptyStarred
-              ? `<button class="act-btn act-next" id="btnReviewAgain">再刷一遍当前分组全部 ${scopedAll.length} 词</button>`
+            !isEmptyStarred && !isEmptyDue && scopedAll.length > 0
+              ? `<button class="act-btn act-next" id="btnReviewAgain">再刷一遍当前分组全部 ${scopedAll.length} 词（不含已背会）</button>`
               : `<button class="act-btn act-next" id="btnBackAll">回到全部词库</button>`
           }
         </div>
@@ -1462,10 +2196,11 @@ function renderStudy() {
   let dockHtml = "";
   if (cardPhase === "front") {
     dockHtml = `
-      <div class="btn-grid-3">
-        <button class="act-btn act-know" id="btnKnow">认识<small>标熟</small></button>
+      <div class="btn-grid-4">
+        <button class="act-btn act-know" id="btnKnow">认识<small>间隔复习</small></button>
         <button class="act-btn act-fuzzy" id="btnFuzzy">模糊<small>看例句</small></button>
         <button class="act-btn act-forgot" id="btnForgot">不认识<small>看释义</small></button>
+        <button class="act-btn act-graduated" id="btnGraduated">已背会<small>不再出现</small></button>
       </div>
     `;
   } else if (cardPhase === "hint") {
@@ -1480,18 +2215,24 @@ function renderStudy() {
       <button class="act-btn act-next" id="btnNext">下一个 →</button>
       <button class="act-sub-link" id="btnUndoKnow">其实记错了，标为「不认识」并稍后回炉</button>
     `;
+  } else if (cardPhase === "reveal_graduated") {
+    dockHtml = `
+      <button class="act-btn act-next" id="btnNext">下一个 →</button>
+      <button class="act-sub-link" id="btnUndoGraduated">误点了，撤销「已背会」</button>
+    `;
   } else {
     dockHtml = `<button class="act-btn act-next" id="btnNext">记住了，下一个 →</button>`;
   }
 
   stage.innerHTML = `
-    <div class="word-card">
+    <div class="word-card unit-${item.unit}" data-letter="${escapeHtml((item.word || "A").trim().charAt(0).toUpperCase())}">
       <div class="card-head">
         <div class="badge-row">
           <span class="badge">Unit ${item.unit}</span>
           <span class="badge ${item.type === "phrase" ? "phrase" : ""}">${item.type === "phrase" ? "短语" : "单词"}</span>
           ${isTextbook ? `<span class="badge textbook">含课文原句</span>` : ""}
           ${isRetry ? `<span class="badge retry">回炉复习</span>` : ""}
+          ${isGraduated(item.id) ? `<span class="badge due">已背会</span>` : isDueReview(item.id) ? `<span class="badge due">今日复习</span>` : getReview(item.id) ? `<span class="badge due">复习中 · ${formatDateLabel(getReview(item.id).nextAt)}到期</span>` : ""}
         </div>
         <div class="card-tools">
           <button class="mini-btn" id="btnPrev" title="上一个" ${historyStack.length === 0 ? "disabled" : ""}>↩</button>
@@ -1522,6 +2263,7 @@ function renderStudy() {
     document.getElementById("btnKnow").onclick = handleKnow;
     document.getElementById("btnFuzzy").onclick = handleFuzzy;
     document.getElementById("btnForgot").onclick = handleForgot;
+    document.getElementById("btnGraduated").onclick = handleGraduated;
   } else if (cardPhase === "hint") {
     document.getElementById("btnRecalled").onclick = handleRecalledFromHint;
     document.getElementById("btnStillForgot").onclick = handleForgot;
@@ -1529,7 +2271,11 @@ function renderStudy() {
     document.getElementById("btnNext").onclick = () => nextCard(true);
     const btnUndo = document.getElementById("btnUndoKnow");
     if (btnUndo) btnUndo.onclick = handleUndoKnow;
+    const btnUndoGrad = document.getElementById("btnUndoGraduated");
+    if (btnUndoGrad) btnUndoGrad.onclick = handleUndoGraduated;
   }
+  updateDueChip();
+  updateSprintBanner();
 }
 
 // ==================== SENTENCE TRANSLATION MODULE (EN -> ZH) ====================
@@ -1564,6 +2310,7 @@ function updateSentScopeChips() {
 
 function getScopedSentences(scope) {
   const pool = getActiveSentPool();
+  if (scope === "due") return pool.filter(s => isDueSentReview(s.id));
   if (scope === "all") return pool.slice();
   if (scope === "starred") return pool.filter(s => state.sentStarred[s.id]);
   if (scope.startsWith("u")) {
@@ -1574,12 +2321,28 @@ function getScopedSentences(scope) {
 }
 
 function initSentSession(forceAll = false) {
-  let pool = getScopedSentences(currentSentScope);
-  if (state.settings.onlyUnmastered && !forceAll && currentSentScope !== "starred") {
-    pool = pool.filter(s => !state.sentMastered[s.id]);
+  let pool = getScopedSentences(currentSentScope).filter(s => !isSentGraduated(s.id));
+  if (sprintOn() && !forceAll && currentSentScope === "all" && currentSentMode === "core") {
+    const info = sprintInfo();
+    const duePool = pool.filter(s => isDueSentReview(s.id));
+    let restPool;
+    if (info.newDaysLeft > 0) {
+      const allowance = Math.max(0, info.sentTarget - info.sentDone);
+      restPool = pool.filter(s => !getSentReview(s.id)).slice(0, allowance);
+    } else {
+      restPool = pool.filter(s => !isDueSentReview(s.id) && ((state.sentMistakes[s.id] || 0) > 0 || state.sentStarred[s.id]));
+    }
+    pool = duePool.concat(restPool);
+  } else if (state.settings.onlyUnmastered && !forceAll && currentSentScope !== "starred") {
+    pool = pool.filter(s => !getSentReview(s.id) || isDueSentReview(s.id));
   }
-  if (state.settings.shuffle) pool = shuffleArr(pool);
-  sentQueue = pool.map(item => ({ item, isRetry: false }));
+  const due = pool.filter(s => isDueSentReview(s.id))
+    .sort((a, b) => String(getSentReview(a.id).nextAt).localeCompare(String(getSentReview(b.id).nextAt)));
+  const rest = pool.filter(s => !isDueSentReview(s.id));
+  const ordered = state.settings.shuffle ? shuffleArr(due).concat(shuffleArr(rest)) : due.concat(rest);
+  sentQueue = ordered.map(item => ({ item, isRetry: false }));
+  pool = ordered;
+  updateDueChip();
   sentPassed = new Set();
   sentTotal = pool.length;
   sentHistory = [];
@@ -1641,22 +2404,25 @@ function renderSentences() {
   document.getElementById("sentProgFill").style.width = `${pct}%`;
 
   if (!currentSent) {
-    const scopedAll = getScopedSentences(currentSentScope);
+    const scopedAll = getScopedSentences(currentSentScope).filter(s => !isSentGraduated(s.id));
     const isEmptyStarred = currentSentScope === "starred" && scopedAll.length === 0;
+    const isEmptyDue = currentSentScope === "due" && scopedAll.length === 0;
     stage.innerHTML = `
       <div class="done-card">
         <div class="done-icon">${isEmptyStarred ? "⭐" : "🎯"}</div>
-        <h2>${isEmptyStarred ? "还没有收藏难句" : "本组难句翻译已全部过关！"}</h2>
+        <h2>${isEmptyStarred ? "还没有收藏难句" : isEmptyDue ? "今日难句复习已完成！" : "本组难句翻译已全部过关！"}</h2>
         <p>${
           isEmptyStarred
             ? "刷题时点击卡片右上角星星，可把容易翻错的长难句收进收藏夹反复看。"
-            : `当前分组共 ${scopedAll.length} 句 Reading A 重点句，已全部掌握。`
+            : isEmptyDue
+              ? "没有到期的难句复习了，未到期的会在到期那天自动出现。"
+              : `当前分组还有 ${scopedAll.length} 句未背会；已背会的不再出现，未到期的会在到期日出现。`
         }</p>
         <div class="done-actions">
           ${
-            !isEmptyStarred
-              ? `<button class="act-btn act-next" id="btnSentAgain">再刷一遍全部 ${scopedAll.length} 句</button>`
-              : `<button class="act-btn act-next" id="btnSentBackAll">回到全部 30 句</button>`
+            !isEmptyStarred && !isEmptyDue && scopedAll.length > 0
+              ? `<button class="act-btn act-next" id="btnSentAgain">再刷一遍全部 ${scopedAll.length} 句（不含已背会）</button>`
+              : `<button class="act-btn act-next" id="btnSentBackAll">回到全部难句</button>`
           }
         </div>
       </div>
@@ -1710,10 +2476,11 @@ function renderSentences() {
   let dockHtml = "";
   if (sentPhase === "front") {
     dockHtml = `
-      <div class="btn-grid-3">
-        <button class="act-btn act-know" id="btnSentKnow">会翻<small>对照译文</small></button>
+      <div class="btn-grid-4">
+        <button class="act-btn act-know" id="btnSentKnow">会翻<small>间隔复习</small></button>
         <button class="act-btn act-fuzzy" id="btnSentFuzzy">模糊<small>看关键词</small></button>
         <button class="act-btn act-forgot" id="btnSentForgot">不会<small>看译文</small></button>
+        <button class="act-btn act-graduated" id="btnSentGraduated">已背会<small>不再出现</small></button>
       </div>
     `;
   } else if (sentPhase === "hint") {
@@ -1728,18 +2495,24 @@ function renderSentences() {
       <button class="act-btn act-next" id="btnSentNext">下一句 →</button>
       <button class="act-sub-link" id="btnSentUndoKnow">翻偏了，标为「不会」并稍后回炉</button>
     `;
+  } else if (sentPhase === "reveal_graduated") {
+    dockHtml = `
+      <button class="act-btn act-next" id="btnSentNext">下一句 →</button>
+      <button class="act-sub-link" id="btnSentUndoGraduated">误点了，撤销「已背会」</button>
+    `;
   } else {
     dockHtml = `<button class="act-btn act-next" id="btnSentNext">记住了，下一句 →</button>`;
   }
 
   stage.innerHTML = `
-    <div class="word-card">
+    <div class="word-card unit-${item.unit}" data-letter="${item.unit}">
       <div class="card-head">
         <div class="badge-row">
           <span class="badge">Unit ${item.unit}</span>
           <span class="badge textbook">Reading A · ${escapeHtml(item.para)}</span>
           ${currentSentMode === "full" && item.isCore ? `<span class="badge phrase">重点句</span>` : ""}
           ${isRetry ? `<span class="badge retry">回炉复习</span>` : ""}
+          ${isSentGraduated(item.id) ? `<span class="badge due">已背会</span>` : isDueSentReview(item.id) ? `<span class="badge due">今日复习</span>` : getSentReview(item.id) ? `<span class="badge due">复习中 · ${formatDateLabel(getSentReview(item.id).nextAt)}到期</span>` : ""}
         </div>
         <div class="card-tools">
           <button class="mini-btn" id="btnSentSpeak" title="朗读本句">🔊</button>
@@ -1761,25 +2534,55 @@ function renderSentences() {
   document.getElementById("btnSentPrev").onclick = prevSent;
   document.getElementById("btnSentStar").onclick = () => toggleSentStar(item.id);
 
+  const markSentDaily = () => {
+    if (currentSentMode === "core") {
+      markDailyNew("newSents", item.id, !getSentReview(item.id) && !isSentGraduated(item.id));
+    }
+  };
+  const sentForgot = () => {
+    if (!isRetry) {
+      markSentDaily();
+      scheduleSentForgot(item);
+      state.sentMistakes[item.id] = (state.sentMistakes[item.id] || 0) + 1;
+      saveState();
+    }
+    sentPassed.delete(item.id);
+    scheduleSentRetry(item);
+    sentPhase = "reveal_forgot";
+    renderSentences();
+  };
   if (sentPhase === "front") {
     document.getElementById("btnSentKnow").onclick = () => {
-      state.sentMastered[item.id] = true;
-      saveState();
+      if (!isRetry) {
+        markSentDaily();
+        const res = scheduleSentKnow(item);
+        saveState();
+        showToast(res.graduated
+          ? "🎓 已背会，不再出现"
+          : `已排复习：${res.interval} 天后（${formatDateLabel(res.nextAt)}）`);
+      }
       sentPassed.add(item.id);
       sentPhase = "reveal_know";
       renderSentences();
     };
     document.getElementById("btnSentFuzzy").onclick = () => {
+      if (!isRetry) {
+        markSentDaily();
+        scheduleSentFuzzy(item);
+        saveState();
+      }
       sentPhase = "hint";
       renderSentences();
     };
-    document.getElementById("btnSentForgot").onclick = () => {
-      delete state.sentMastered[item.id];
-      state.sentMistakes[item.id] = (state.sentMistakes[item.id] || 0) + 1;
+    document.getElementById("btnSentForgot").onclick = sentForgot;
+    document.getElementById("btnSentGraduated").onclick = () => {
+      markSentDaily();
+      markSentGraduated(item);
       saveState();
-      sentPassed.delete(item.id);
-      scheduleSentRetry(item);
-      sentPhase = "reveal_forgot";
+      sentQueue = sentQueue.filter(q => q.item.id !== item.id);
+      sentPassed.add(item.id);
+      showToast("已标为已背会，不再出现");
+      sentPhase = "reveal_graduated";
       renderSentences();
     };
   } else if (sentPhase === "hint") {
@@ -1789,21 +2592,13 @@ function renderSentences() {
       showToast("已加入本轮稍后巩固");
       renderSentences();
     };
-    document.getElementById("btnSentStillForgot").onclick = () => {
-      delete state.sentMastered[item.id];
-      state.sentMistakes[item.id] = (state.sentMistakes[item.id] || 0) + 1;
-      saveState();
-      sentPassed.delete(item.id);
-      scheduleSentRetry(item);
-      sentPhase = "reveal_forgot";
-      renderSentences();
-    };
+    document.getElementById("btnSentStillForgot").onclick = sentForgot;
   } else {
     document.getElementById("btnSentNext").onclick = () => nextSent(true);
     const undoBtn = document.getElementById("btnSentUndoKnow");
     if (undoBtn) {
       undoBtn.onclick = () => {
-        delete state.sentMastered[item.id];
+        scheduleSentForgot(item);
         state.sentMistakes[item.id] = (state.sentMistakes[item.id] || 0) + 1;
         saveState();
         sentPassed.delete(item.id);
@@ -1813,7 +2608,20 @@ function renderSentences() {
         renderSentences();
       };
     }
+    const undoGradBtn = document.getElementById("btnSentUndoGraduated");
+    if (undoGradBtn) {
+      undoGradBtn.onclick = () => {
+        delete state.sentGraduated[item.id];
+        delete state.sentMastered[item.id];
+        saveState();
+        sentPassed.delete(item.id);
+        sentPhase = "front";
+        renderSentences();
+      };
+    }
   }
+  updateDueChip();
+  updateSprintBanner();
 }
 
 // Swipe gestures for both cards
@@ -1837,13 +2645,13 @@ function bindSwipe(elId, onLeft, onRight) {
 
 bindSwipe(
   "cardStage",
-  () => { if (currentItem && (cardPhase === "reveal_know" || cardPhase === "reveal_forgot")) nextCard(true); },
+  () => { if (currentItem && (cardPhase === "reveal_know" || cardPhase === "reveal_forgot" || cardPhase === "reveal_graduated")) nextCard(true); },
   () => { if (historyStack.length > 0) prevCard(); }
 );
 
 bindSwipe(
   "sentStage",
-  () => { if (currentSent && (sentPhase === "reveal_know" || sentPhase === "reveal_forgot")) nextSent(true); },
+  () => { if (currentSent && (sentPhase === "reveal_know" || sentPhase === "reveal_forgot" || sentPhase === "reveal_graduated")) nextSent(true); },
   () => { if (sentHistory.length > 0) prevSent(); }
 );
 
@@ -1869,8 +2677,15 @@ function renderList() {
   container.innerHTML = items.map(item => {
     const isMastered = !!state.mastered[item.id];
     const isExp = expandedListIds.has(item.id);
-    const statusCls = isMastered ? "mastered" : (state.mistakes[item.id] ? "learning" : "new");
-    const statusTxt = isMastered ? "已掌握" : (state.mistakes[item.id] ? "易错" : "未背");
+    const rev = getReview(item.id);
+    const statusCls = isMastered ? "mastered" : (state.mistakes[item.id] || rev ? "learning" : "new");
+    const statusTxt = isGraduated(item.id)
+      ? "已背会"
+      : isDueReview(item.id)
+        ? "今日待复习"
+        : rev
+          ? `复习中 · ${formatDateLabel(rev.nextAt)}到期`
+          : (state.mistakes[item.id] ? "易错" : "未背");
     const srcTag = item.exampleSource === "textbook"
       ? `✦ 课文原句 (${item.examplePara})`
       : item.exampleSource === "handout"
@@ -1895,7 +2710,7 @@ function renderList() {
                 <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
                   <button class="btn-outline" data-act="speak" data-id="${item.id}">🔊 读单词</button>
                   <button class="btn-outline" data-act="star" data-id="${item.id}">${state.starred[item.id] ? "★ 已在生词本" : "☆ 加生词本"}</button>
-                  <button class="btn-outline" data-act="master" data-id="${item.id}">${isMastered ? "取消标熟" : "标为已掌握"}</button>
+                  <button class="btn-outline" data-act="master" data-id="${item.id}">${isGraduated(item.id) ? "恢复到词库" : "标为已背会"}</button>
                 </div>
               </div>`
             : ""
@@ -1915,11 +2730,19 @@ document.getElementById("wordList").addEventListener("click", e => {
     if (btn.dataset.act === "speak") speak(item.word);
     if (btn.dataset.act === "star") toggleStar(id);
     if (btn.dataset.act === "master") {
-      if (state.mastered[id]) delete state.mastered[id];
-      else state.mastered[id] = true;
+      if (isGraduated(id)) {
+        delete state.graduated[id];
+        delete state.mastered[id];
+        delete state.review[id];
+        showToast("已恢复到词库");
+      } else {
+        markGraduated(item);
+        showToast("已标为已背会，不再出现");
+      }
       saveState();
       renderList();
       renderStats();
+      updateDueChip();
     }
     return;
   }
@@ -1933,24 +2756,29 @@ document.getElementById("wordList").addEventListener("click", e => {
 
 // ==================== STATS & SETTINGS ====================
 function renderStats() {
-  const masteredCnt = VOCAB.filter(x => state.mastered[x.id]).length;
+  const graduatedCnt = VOCAB.filter(x => isGraduated(x.id)).length;
+  const reviewingCnt = VOCAB.filter(x => !!getReview(x.id)).length;
+  const dueCnt = dueReviewItems().length;
   const starredCnt = VOCAB.filter(x => state.starred[x.id]).length;
-  const sentMasteredCnt = CORE_SENTENCES.filter(s => state.sentMastered[s.id]).length;
+  const sentMasteredCnt = CORE_SENTENCES.filter(s => isSentGraduated(s.id) || !!getSentReview(s.id)).length;
 
-  document.getElementById("statMastered").textContent = masteredCnt;
-  document.getElementById("statRemaining").textContent = VOCAB.length - masteredCnt;
+  document.getElementById("statGraduated").textContent = graduatedCnt;
+  document.getElementById("statDue").textContent = dueCnt;
+  document.getElementById("statReviewing").textContent = reviewingCnt;
+  document.getElementById("statRemaining").textContent = VOCAB.length - graduatedCnt - reviewingCnt;
+  updateDueChip();
   document.getElementById("statSentMastered").textContent = `${sentMasteredCnt}/${CORE_SENTENCES.length}`;
   document.getElementById("statStarred").textContent = starredCnt;
 
   const listEl = document.getElementById("unitStatsList");
   listEl.innerHTML = [1, 2, 3, 4, 5].map(u => {
     const items = VOCAB.filter(x => x.unit === u);
-    const done = items.filter(x => state.mastered[x.id]).length;
+    const done = items.filter(x => isGraduated(x.id) || !!getReview(x.id)).length;
     const pct = Math.round((done / items.length) * 100);
     const sItems = CORE_SENTENCES.filter(s => s.unit === u);
-    const sDone = sItems.filter(s => state.sentMastered[s.id]).length;
+    const sDone = sItems.filter(s => isSentGraduated(s.id) || !!getSentReview(s.id)).length;
     const fItems = FULL_SENTENCES.filter(s => s.unit === u);
-    const fDone = fItems.filter(s => state.sentMastered[s.id]).length;
+    const fDone = fItems.filter(s => isSentGraduated(s.id) || !!getSentReview(s.id)).length;
     const sText = sItems.length
       ? ` · 核心句 ${sDone}/${sItems.length}` + (fItems.length ? ` · 全文 ${fDone}/${fItems.length}` : "")
       : "";
@@ -1968,6 +2796,9 @@ function renderStats() {
   document.getElementById("optAutoSpeak").checked = !!state.settings.autoSpeak;
   document.getElementById("optQuickNext").checked = !!state.settings.quickNext;
   document.getElementById("optOnlyUnmastered").checked = !!state.settings.onlyUnmastered;
+  document.getElementById("optSprint").checked = !!state.settings.sprint;
+  document.getElementById("optExamDate").value = state.settings.examDate || "";
+  updateSprintBanner();
   document.getElementById("btnAccent").textContent = state.settings.accent === "en-GB" ? "英音 UK" : "美音 US";
 }
 
@@ -2094,6 +2925,21 @@ document.getElementById("optOnlyUnmastered").onchange = e => {
   initSession(false);
   initSentSession(false);
 };
+document.getElementById("optSprint").onchange = e => {
+  state.settings.sprint = e.target.checked;
+  saveState();
+  initSession(false);
+  initSentSession(false);
+  renderStats();
+};
+document.getElementById("optExamDate").onchange = e => {
+  if (e.target.value) state.settings.examDate = e.target.value;
+  state.daily = null;
+  saveState();
+  initSession(false);
+  initSentSession(false);
+  renderStats();
+};
 document.getElementById("btnAccent").onclick = () => {
   state.settings.accent = state.settings.accent === "en-GB" ? "en-US" : "en-GB";
   saveState();
@@ -2123,15 +2969,7 @@ document.getElementById("btnImport").onclick = () => {
   }
   try {
     const parsed = JSON.parse(raw);
-    state = {
-      mastered: parsed.mastered || {},
-      starred: parsed.starred || {},
-      mistakes: parsed.mistakes || {},
-      sentMastered: parsed.sentMastered || {},
-      sentStarred: parsed.sentStarred || {},
-      sentMistakes: parsed.sentMistakes || {},
-      settings: Object.assign({}, defaultState.settings, parsed.settings || {})
-    };
+    state = normalizeState(parsed);
     saveState();
     applyTheme();
     initSession(false);
@@ -2145,8 +2983,12 @@ document.getElementById("btnImport").onclick = () => {
 
 document.getElementById("btnResetScope").onclick = () => {
   const items = getScopedItems(currentScope);
-  if (!confirm(`确定要清除当前单词分组（${items.length} 词）的“已掌握”记录吗？`)) return;
-  items.forEach(x => { delete state.mastered[x.id]; });
+  if (!confirm(`确定要清除当前单词分组（${items.length} 词）的已背会与复习记录吗？`)) return;
+  items.forEach(x => {
+    delete state.mastered[x.id];
+    delete state.graduated[x.id];
+    delete state.review[x.id];
+  });
   saveState();
   initSession(false);
   renderStats();
@@ -2154,8 +2996,10 @@ document.getElementById("btnResetScope").onclick = () => {
 };
 
 document.getElementById("btnResetSent").onclick = () => {
-  if (!confirm("确定要清除全部 30 句难句翻译的“已掌握”记录吗？")) return;
+  if (!confirm("确定要清除全部难句翻译的已背会与复习记录吗？")) return;
   state.sentMastered = {};
+  state.sentGraduated = {};
+  state.sentReview = {};
   saveState();
   initSentSession(false);
   renderStats();

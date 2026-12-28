@@ -1735,6 +1735,10 @@ let queue = [];
 let sessionPassed = new Set();
 let sessionTotal = 0;
 let historyStack = [];
+let sessionIncludeGraduated = false;
+let sentIncludeGraduated = false;
+let restoringSession = false;
+const SESSION_KEY = "gradVocabSessionV1";
 let cardPhase = "front";
 let currentItem = null;
 
@@ -1927,6 +1931,7 @@ function getScopedItems(scope) {
 }
 
 function initSession(forceAllInScope = false, includeGraduated = false) {
+  sessionIncludeGraduated = includeGraduated;
   // 已背会默认不进刷词队列；只有手动点「再过一遍（含已背会）」时才临时出现，不取消标记
   let pool = getScopedItems(currentScope).filter(x => includeGraduated || !isGraduated(x.id));
   const manualScope = currentScope === "starred" || currentScope === "mistakes";
@@ -2141,6 +2146,7 @@ function toggleStar(id) {
 }
 
 function renderStudy() {
+  saveSession();
   const stage = document.getElementById("cardStage");
   const retryCount = queue.filter(q => q.isRetry).length + (currentItem && currentItem.isRetry ? 1 : 0);
   const doneCount = sessionPassed.size;
@@ -2365,6 +2371,7 @@ function getScopedSentences(scope) {
 }
 
 function initSentSession(forceAll = false, includeGraduated = false) {
+  sentIncludeGraduated = includeGraduated;
   let pool = getScopedSentences(currentSentScope).filter(s => includeGraduated || !isSentGraduated(s.id));
   if (sprintOn() && !forceAll && currentSentScope === "all" && currentSentMode === "core") {
     const info = sprintInfo();
@@ -2439,6 +2446,7 @@ function toggleSentStar(id) {
 }
 
 function renderSentences() {
+  saveSession();
   const stage = document.getElementById("sentStage");
   const retryCount = sentQueue.filter(q => q.isRetry).length + (currentSent && currentSent.isRetry ? 1 : 0);
   const doneCount = sentPassed.size;
@@ -2925,6 +2933,7 @@ document.querySelectorAll(".nav-item").forEach(btn => {
     if (currentTab === "sentences") renderSentences();
     if (currentTab === "list") renderList();
     if (currentTab === "stats") renderStats();
+    saveSession();
   };
 });
 
@@ -3064,11 +3073,121 @@ document.getElementById("btnResetSent").onclick = () => {
   showToast("已重置难句翻译进度");
 };
 
+/* ========= 断点续刷：退出网页后回到上次位置（同一天内） ========= */
+function saveSession() {
+  if (restoringSession) return;
+  try {
+    const snap = {
+      date: todayStr(),
+      tab: currentTab,
+      scope: currentScope,
+      sentScope: currentSentScope,
+      sentMode: currentSentMode,
+      words: {
+        current: currentItem ? { id: currentItem.item.id, isRetry: !!currentItem.isRetry } : null,
+        queue: queue.map(q => ({ id: q.item.id, isRetry: !!q.isRetry })),
+        total: sessionTotal,
+        passedIds: Array.from(sessionPassed),
+        includeGraduated: sessionIncludeGraduated
+      },
+      sents: {
+        current: currentSent ? { id: currentSent.item.id, isRetry: !!currentSent.isRetry } : null,
+        queue: sentQueue.map(q => ({ id: q.item.id, isRetry: !!q.isRetry })),
+        total: sentTotal,
+        passedIds: Array.from(sentPassed),
+        includeGraduated: sentIncludeGraduated
+      }
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(snap));
+  } catch (e) {}
+}
+
+function restoreSession() {
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) {}
+  // 跨天不续旧队列：新的一天要先刷到期复习、按新配额排
+  if (!snap || snap.date !== todayStr()) return false;
+
+  restoringSession = true;
+  try {
+    if (snap.scope) currentScope = snap.scope;
+    if (snap.sentScope) currentSentScope = snap.sentScope;
+    if (snap.sentMode) currentSentMode = snap.sentMode;
+    document.querySelectorAll("#scopeBar .chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.scope === currentScope);
+    });
+    document.querySelectorAll("#sentScopeBar .chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.sscope === currentSentScope);
+    });
+    document.querySelectorAll("#sentModeSwitch .mode-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.smode === currentSentMode);
+    });
+
+    const w = snap.words || {};
+    sessionIncludeGraduated = !!w.includeGraduated;
+    const validWord = e => {
+      const item = e && VOCAB.find(x => x.id === e.id);
+      if (!item) return null;
+      if (!sessionIncludeGraduated && isGraduated(item.id)) return null;
+      return { item, isRetry: !!e.isRetry };
+    };
+    currentItem = validWord(w.current);
+    queue = (w.queue || []).map(validWord).filter(Boolean);
+    sessionTotal = w.total || (queue.length + (currentItem ? 1 : 0));
+    sessionPassed = new Set(w.passedIds || []);
+    cardPhase = "front";
+    if (!currentItem && queue.length) currentItem = queue.shift();
+
+    const s = snap.sents || {};
+    sentIncludeGraduated = !!s.includeGraduated;
+    const validSent = e => {
+      const item = e && CORE_SENTENCES.concat(FULL_SENTENCES).find(x => x.id === e.id);
+      if (!item) return null;
+      if (!sentIncludeGraduated && isSentGraduated(item.id)) return null;
+      return { item, isRetry: !!e.isRetry };
+    };
+    currentSent = validSent(s.current);
+    sentQueue = (s.queue || []).map(validSent).filter(Boolean);
+    sentTotal = s.total || (sentQueue.length + (currentSent ? 1 : 0));
+    sentPassed = new Set(s.passedIds || []);
+    sentPhase = "front";
+    if (!currentSent && sentQueue.length) currentSent = sentQueue.shift();
+
+    updateSentScopeChips();
+    renderStudy();
+    renderSentences();
+
+    currentTab = ["study", "sentences", "list", "stats"].includes(snap.tab) ? snap.tab : "study";
+    document.querySelectorAll(".nav-item").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === currentTab);
+    });
+    document.getElementById("viewStudy").classList.toggle("active", currentTab === "study");
+    document.getElementById("viewSentences").classList.toggle("active", currentTab === "sentences");
+    document.getElementById("viewList").classList.toggle("active", currentTab === "list");
+    document.getElementById("viewStats").classList.toggle("active", currentTab === "stats");
+    document.getElementById("scopeBar").style.display = (currentTab === "study" || currentTab === "list") ? "flex" : "none";
+    document.getElementById("sentScopeBar").style.display = (currentTab === "sentences") ? "flex" : "none";
+    updateSubtitle();
+    if (currentTab === "list") renderList();
+    if (currentTab === "stats") renderStats();
+  } finally {
+    restoringSession = false;
+  }
+  saveSession();
+  return true;
+}
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("pagehide", saveSession);
+}
+
 // Boot
 applyTheme();
 updateSentScopeChips();
-initSession(false);
-initSentSession(false);
+if (!restoreSession()) {
+  initSession(false);
+  initSentSession(false);
+}
 renderStats();
 </script>
 </body>

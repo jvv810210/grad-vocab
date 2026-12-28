@@ -1601,6 +1601,7 @@ function scheduleKnow(item) {
 
 // 点「模糊」：阶段退一档，明天复习
 function scheduleFuzzy(item) {
+  delete state.graduated[item.id];
   const r = getReview(item.id);
   const stage = r ? Math.max(0, (Number(r.stage) || 0) - 1) : 0;
   state.review[item.id] = {
@@ -1673,6 +1674,7 @@ function scheduleSentKnow(item) {
   return { interval: daysBetween(todayStr(), nextAt), nextAt };
 }
 function scheduleSentFuzzy(item) {
+  delete state.sentGraduated[item.id];
   const r = getSentReview(item.id);
   const stage = r ? Math.max(0, (Number(r.stage) || 0) - 1) : 0;
   state.sentReview[item.id] = {
@@ -1896,9 +1898,9 @@ function getScopedItems(scope) {
   return VOCAB.slice();
 }
 
-function initSession(forceAllInScope = false) {
-  // 已背会（graduated）永远不进刷词队列，包括生词本和「再刷一遍全部」
-  let pool = getScopedItems(currentScope).filter(x => !isGraduated(x.id));
+function initSession(forceAllInScope = false, includeGraduated = false) {
+  // 已背会默认不进刷词队列；只有手动点「再过一遍（含已背会）」时才临时出现，不取消标记
+  let pool = getScopedItems(currentScope).filter(x => includeGraduated || !isGraduated(x.id));
   const manualScope = currentScope === "starred" || currentScope === "mistakes";
   if (sprintOn() && !forceAllInScope && currentScope === "all") {
     // 冲刺：到期复习全刷 + 今日新词配额；考前清仓期只刷复习/易错/生词
@@ -2001,7 +2003,9 @@ function scheduleRetry(item) {
 function handleKnow() {
   if (!currentItem) return;
   const item = currentItem.item;
-  if (!currentItem.isRetry) {
+  if (!currentItem.isRetry && isGraduated(item.id)) {
+    showToast("仍已背会，标记不变");
+  } else if (!currentItem.isRetry) {
     markDailyNew("newWords", item.id, !getReview(item.id) && !isGraduated(item.id));
     const res = scheduleKnow(item);
     saveState();
@@ -2118,7 +2122,9 @@ function renderStudy() {
   document.getElementById("progFill").style.width = `${pct}%`;
 
   if (!currentItem) {
-    const scopedAll = getScopedItems(currentScope).filter(x => !isGraduated(x.id));
+    const scopedTotal = getScopedItems(currentScope);
+    const scopedAll = scopedTotal.filter(x => !isGraduated(x.id));
+    const graduatedCnt = scopedTotal.length - scopedAll.length;
     const isEmptyStarred = currentScope === "starred" && scopedAll.length === 0;
     const isEmptyDue = currentScope === "due" && scopedAll.length === 0;
     stage.innerHTML = `
@@ -2130,7 +2136,9 @@ function renderStudy() {
             ? "背词时点击卡片右上角的星星，就可以把难记的词收进生词本集中刷。"
             : isEmptyDue
               ? "没有到期的复习词了。未到期的会在到期那天自动出现在这里。"
-              : `当前分组还有 ${scopedAll.length} 词未背会；已背会的不再出现，未到期的复习词会在到期日出现。`
+              : scopedAll.length === 0 && graduatedCnt > 0
+                ? `当前分组 ${graduatedCnt} 词已全部背会。想再过一遍的话点下面，不会取消已背会标记；过的时候发现忘了，点「模糊/不认识」就会打回复习队列。`
+                : `当前分组还有 ${scopedAll.length} 词未背会；已背会默认不再出现，未到期的复习词会在到期日出现。`
         }</p>
         <div class="done-actions">
           ${
@@ -2138,11 +2146,18 @@ function renderStudy() {
               ? `<button class="act-btn act-next" id="btnReviewAgain">再刷一遍当前分组全部 ${scopedAll.length} 词（不含已背会）</button>`
               : `<button class="act-btn act-next" id="btnBackAll">回到全部词库</button>`
           }
+          ${
+            graduatedCnt > 0 && currentScope !== "due"
+              ? `<button class="act-btn act-graduated" id="btnReviewGraduated">再过一遍当前分组全部 ${scopedTotal.length} 词（含已背会 ${graduatedCnt} 词）</button>`
+              : ""
+          }
         </div>
       </div>
     `;
     const btnAgain = document.getElementById("btnReviewAgain");
     if (btnAgain) btnAgain.onclick = () => initSession(true);
+    const btnGrad = document.getElementById("btnReviewGraduated");
+    if (btnGrad) btnGrad.onclick = () => initSession(true, true);
     const btnBack = document.getElementById("btnBackAll");
     if (btnBack) btnBack.onclick = () => setScope("all");
     return;
@@ -2320,8 +2335,8 @@ function getScopedSentences(scope) {
   return pool.slice();
 }
 
-function initSentSession(forceAll = false) {
-  let pool = getScopedSentences(currentSentScope).filter(s => !isSentGraduated(s.id));
+function initSentSession(forceAll = false, includeGraduated = false) {
+  let pool = getScopedSentences(currentSentScope).filter(s => includeGraduated || !isSentGraduated(s.id));
   if (sprintOn() && !forceAll && currentSentScope === "all" && currentSentMode === "core") {
     const info = sprintInfo();
     const duePool = pool.filter(s => isDueSentReview(s.id));
@@ -2404,7 +2419,9 @@ function renderSentences() {
   document.getElementById("sentProgFill").style.width = `${pct}%`;
 
   if (!currentSent) {
-    const scopedAll = getScopedSentences(currentSentScope).filter(s => !isSentGraduated(s.id));
+    const scopedTotal = getScopedSentences(currentSentScope);
+    const scopedAll = scopedTotal.filter(s => !isSentGraduated(s.id));
+    const graduatedCnt = scopedTotal.length - scopedAll.length;
     const isEmptyStarred = currentSentScope === "starred" && scopedAll.length === 0;
     const isEmptyDue = currentSentScope === "due" && scopedAll.length === 0;
     stage.innerHTML = `
@@ -2416,7 +2433,9 @@ function renderSentences() {
             ? "刷题时点击卡片右上角星星，可把容易翻错的长难句收进收藏夹反复看。"
             : isEmptyDue
               ? "没有到期的难句复习了，未到期的会在到期那天自动出现。"
-              : `当前分组还有 ${scopedAll.length} 句未背会；已背会的不再出现，未到期的会在到期日出现。`
+              : scopedAll.length === 0 && graduatedCnt > 0
+                ? `当前分组 ${graduatedCnt} 句已全部背会。想再过一遍点下面，不会取消已背会标记；发现忘了点「模糊/不会」就打回复习队列。`
+                : `当前分组还有 ${scopedAll.length} 句未背会；已背会默认不再出现，未到期的会在到期日出现。`
         }</p>
         <div class="done-actions">
           ${
@@ -2424,11 +2443,18 @@ function renderSentences() {
               ? `<button class="act-btn act-next" id="btnSentAgain">再刷一遍全部 ${scopedAll.length} 句（不含已背会）</button>`
               : `<button class="act-btn act-next" id="btnSentBackAll">回到全部难句</button>`
           }
+          ${
+            graduatedCnt > 0 && currentSentScope !== "due"
+              ? `<button class="act-btn act-graduated" id="btnSentReviewGraduated">再过一遍全部 ${scopedTotal.length} 句（含已背会 ${graduatedCnt} 句）</button>`
+              : ""
+          }
         </div>
       </div>
     `;
     const btnAgain = document.getElementById("btnSentAgain");
     if (btnAgain) btnAgain.onclick = () => initSentSession(true);
+    const btnGrad = document.getElementById("btnSentReviewGraduated");
+    if (btnGrad) btnGrad.onclick = () => initSentSession(true, true);
     const btnBack = document.getElementById("btnSentBackAll");
     if (btnBack) btnBack.onclick = () => setSentScope("all");
     return;
@@ -2553,7 +2579,9 @@ function renderSentences() {
   };
   if (sentPhase === "front") {
     document.getElementById("btnSentKnow").onclick = () => {
-      if (!isRetry) {
+      if (!isRetry && isSentGraduated(item.id)) {
+        showToast("仍已背会，标记不变");
+      } else if (!isRetry) {
         markSentDaily();
         const res = scheduleSentKnow(item);
         saveState();

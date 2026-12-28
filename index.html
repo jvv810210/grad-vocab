@@ -996,13 +996,12 @@
 
   .word-hero { padding: 22px 4px 18px; }
   .word-text {
-    font-family: var(--serif);
-    font-size: clamp(36px, 11vw, 46px);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
     color: var(--text);
   }
-  .word-text.long { font-size: clamp(26px, 8vw, 32px); }
+  .word-text.long { font-size: 25px; }
   .phonetic-row {
     background: transparent;
     border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border));
@@ -1129,7 +1128,9 @@
   }
 
   /* ===== 拇指操作区固定底部，不用下滑找按钮 ===== */
-  .view { padding-bottom: calc(216px + var(--safe-bottom)); }
+  .view { padding-bottom: calc(284px + var(--safe-bottom)); }
+  .btn-grad-row { width: 100%; margin-top: 8px; padding: 10px 4px; font-size: 14px; }
+  .btn-grad-row small { display: inline; margin-left: 6px; }
   .action-dock {
     position: fixed;
     left: 50%;
@@ -1148,7 +1149,7 @@
   }
   .word-card { min-height: 0; }
   .word-hero { padding: 14px 4px 12px; }
-  .toast { bottom: calc(196px + var(--safe-bottom)); }
+  .toast { bottom: calc(264px + var(--safe-bottom)); }
 </style>
 </head>
 <body>
@@ -2246,12 +2247,12 @@ function renderStudy() {
   let dockHtml = "";
   if (cardPhase === "front") {
     dockHtml = `
-      <div class="btn-grid-4">
+      <div class="btn-grid-3">
         <button class="act-btn act-know" id="btnKnow">认识<small>间隔复习</small></button>
         <button class="act-btn act-fuzzy" id="btnFuzzy">模糊<small>看例句</small></button>
         <button class="act-btn act-forgot" id="btnForgot">不认识<small>看释义</small></button>
-        <button class="act-btn act-graduated" id="btnGraduated">已背会<small>不再出现</small></button>
       </div>
+      <button class="act-btn act-graduated btn-grad-row" id="btnGraduated">已背会<small>不再出现</small></button>
     `;
   } else if (cardPhase === "hint") {
     dockHtml = `
@@ -2540,12 +2541,12 @@ function renderSentences() {
   let dockHtml = "";
   if (sentPhase === "front") {
     dockHtml = `
-      <div class="btn-grid-4">
+      <div class="btn-grid-3">
         <button class="act-btn act-know" id="btnSentKnow">会翻<small>间隔复习</small></button>
         <button class="act-btn act-fuzzy" id="btnSentFuzzy">模糊<small>看关键词</small></button>
         <button class="act-btn act-forgot" id="btnSentForgot">不会<small>看译文</small></button>
-        <button class="act-btn act-graduated" id="btnSentGraduated">已背会<small>不再出现</small></button>
       </div>
+      <button class="act-btn act-graduated btn-grad-row" id="btnSentGraduated">已背会<small>不再出现</small></button>
     `;
   } else if (sentPhase === "hint") {
     dockHtml = `

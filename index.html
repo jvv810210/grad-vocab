@@ -1127,6 +1127,28 @@
     .word-card, .reveal-box { animation: none; }
     * { transition: none !important; }
   }
+
+  /* ===== 拇指操作区固定底部，不用下滑找按钮 ===== */
+  .view { padding-bottom: calc(216px + var(--safe-bottom)); }
+  .action-dock {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(92px + var(--safe-bottom));
+    width: min(528px, calc(100% - 32px));
+    z-index: 28;
+    margin: 0;
+    padding: 10px;
+    border-radius: 22px;
+    border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 16px 36px rgba(50, 40, 18, 0.16);
+  }
+  .word-card { min-height: 0; }
+  .word-hero { padding: 14px 4px 12px; }
+  .toast { bottom: calc(196px + var(--safe-bottom)); }
 </style>
 </head>
 <body>
@@ -1724,6 +1746,12 @@ let sentHistory = [];
 let sentPhase = "front"; // "front" | "hint" | "reveal_know" | "reveal_forgot"
 let currentSent = null;
 
+function scrollToTop() {
+  if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+    window.scrollTo(0, 0);
+  }
+}
+
 let toastTimer = null;
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -1981,6 +2009,7 @@ function nextCard(pushHistory = true) {
   currentItem = queue.shift();
   cardPhase = "front";
   renderStudy();
+  scrollToTop();
   if (state.settings.autoSpeak && currentTab === "study") {
     speak(currentItem.item.word);
   }
@@ -2379,6 +2408,7 @@ function nextSent(pushHistory = true) {
   currentSent = sentQueue.shift();
   sentPhase = "front";
   renderSentences();
+  scrollToTop();
 }
 
 function prevSent() {

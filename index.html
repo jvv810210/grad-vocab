@@ -2795,6 +2795,35 @@ function updateQuizChip() {
   const el = document.getElementById("chipQuizWrong");
   if (el) el.textContent = `错题重做 (${quizWrongItems().length})`;
 }
+const QUIZ_SESSION_KEY = "gradVocabQuizSessionV1";
+function saveQuizSession() {
+  try {
+    localStorage.setItem(QUIZ_SESSION_KEY, JSON.stringify({
+      scope: quizScope, total: quizTotal, answered: quizAnswered, correct: quizCorrect,
+      current: quizCurrent ? { id: quizCurrent.item.id, opts: quizCurrent.opts, picked: quizCurrent.picked, isRetry: !!quizCurrent.isRetry } : null,
+      queue: quizQueue.map(q => ({ id: q.item.id, opts: q.opts, picked: q.picked, isRetry: !!q.isRetry }))
+    }));
+  } catch (e) {}
+}
+function restoreQuizSession() {
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem(QUIZ_SESSION_KEY) || "null"); } catch (e) {}
+  if (!snap || !snap.current) return false;
+  const revive = e => {
+    const item = e && QUIZ.find(q => q.id === e.id);
+    return item ? { item, opts: Array.isArray(e.opts) && e.opts.length === 4 ? e.opts : item.options.slice(), picked: e.picked || null, isRetry: !!e.isRetry } : null;
+  };
+  quizCurrent = revive(snap.current);
+  if (!quizCurrent) return false;
+  quizScope = snap.scope || "all";
+  quizQueue = (snap.queue || []).map(revive).filter(Boolean);
+  quizTotal = snap.total || (quizQueue.length + 1);
+  quizAnswered = snap.answered || 0;
+  quizCorrect = snap.correct || 0;
+  document.querySelectorAll("#quizScopeBar .chip").forEach(c => c.classList.toggle("active", c.dataset.qscope === quizScope));
+  renderQuiz();
+  return true;
+}
 function initQuizSession() {
   let pool;
   if (quizScope === "wrong") pool = quizWrongItems();
@@ -2883,6 +2912,7 @@ function renderQuiz() {
       renderQuiz();
     };
   });
+  saveQuizSession();
   const bn = document.getElementById("btnQuizNext");
   if (bn) bn.onclick = () => { quizCurrent = quizQueue.shift() || null; renderQuiz(); scrollToTop(); };
 }
@@ -3408,7 +3438,7 @@ if (!restoreSession()) {
   initSession(false);
   initSentSession(false);
 }
-initQuizSession();
+if (!restoreQuizSession()) initQuizSession();
 renderStats();
 </script>
 </body>

@@ -1374,7 +1374,7 @@
     </button>
     <button class="nav-item" data-tab="quiz">
       <span class="nav-ic">练</span>
-      <span>词汇习题</span>
+      <span>学习通测试题</span>
     </button>
     <button class="nav-item" data-tab="list">
       <span class="nav-ic">表</span>
@@ -2035,7 +2035,7 @@ function updateSubtitle() {
   if (currentTab === "quiz") {
     const doneCnt = QUIZ.filter(q => state.quiz.done[q.id]).length;
     const wrongCnt = QUIZ.filter(q => (state.quiz.wrong[q.id] || 0) > 0 && !state.quiz.done[q.id]).length;
-    el.textContent = `学习通词汇习题 · 已答对 ${doneCnt}/100 · 待重做错题 ${wrongCnt}`;
+    el.textContent = `学习通测试题 · 已答对 ${doneCnt}/100 · 待重做错题 ${wrongCnt}`;
     return;
   }
   if (currentTab === "sentences") {

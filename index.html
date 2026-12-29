@@ -1466,9 +1466,34 @@ function normalizeState(parsed) {
     r.lapses = Number(r.lapses) || 0;
     if (r.stage > 0) s.sentMastered[id] = true;
   });
+  mergeSentTwins(s);
   return s;
 }
 
+// 核心句与全文句里有同一句（15 句）：进度互通，任一处背会/排复习另一处同步
+function sentNormEn(en) { return String(en || "").replace(/\*\*/g, "").trim().toLowerCase(); }
+const SENT_TWINS = {};
+CORE_SENTENCES.concat(FULL_SENTENCES).forEach(sx => {
+  const k = sentNormEn(sx.en);
+  (SENT_TWINS[k] = SENT_TWINS[k] || []).push(sx.id);
+});
+function sentTwinIds(item) { return SENT_TWINS[sentNormEn(item.en)] || [item.id]; }
+function mergeSentTwins(st) {
+  Object.values(SENT_TWINS).forEach(ids => {
+    if (ids.length < 2) return;
+    if (ids.some(id => st.sentGraduated[id])) {
+      ids.forEach(id => { st.sentGraduated[id] = true; st.sentMastered[id] = true; delete st.sentReview[id]; });
+      return;
+    }
+    const revs = ids.map(id => st.sentReview[id]).filter(Boolean);
+    if (revs.length) {
+      const best = revs.slice().sort((a, b) => (b.stage - a.stage) || String(b.nextAt).localeCompare(String(a.nextAt)))[0];
+      ids.forEach(id => { st.sentReview[id] = Object.assign({}, best); if (best.stage > 0) st.sentMastered[id] = true; });
+    }
+    const mk = Math.max(0, ...ids.map(id => st.sentMistakes[id] || 0));
+    if (mk > 0) ids.forEach(id => { st.sentMistakes[id] = mk; });
+  });
+}
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -1555,16 +1580,13 @@ function sprintInfo() {
   const days = newStudyDaysLeft();
   const remainingWords = VOCAB.filter(x => !isGraduated(x.id) && !getReview(x.id)).length;
   const remainingSents = CORE_SENTENCES.filter(s => !isSentGraduated(s.id) && !getSentReview(s.id)).length;
-  if (daily.wordTarget == null) {
-    daily.wordTarget = days > 0
-      ? Object.keys(daily.newWords).length + Math.ceil(remainingWords / days)
-      : Object.keys(daily.newWords).length;
-  }
-  if (daily.sentTarget == null) {
-    daily.sentTarget = days > 0
-      ? Object.keys(daily.newSents).length + Math.ceil(remainingSents / days)
-      : Object.keys(daily.newSents).length;
-  }
+  // 配额每次重算：中途标已背会/重置后，剩余量变了配额跟着变
+  daily.wordTarget = days > 0
+    ? Math.max(Object.keys(daily.newWords).length, Math.ceil((Object.keys(daily.newWords).length + remainingWords) / days))
+    : Object.keys(daily.newWords).length;
+  daily.sentTarget = days > 0
+    ? Math.max(Object.keys(daily.newSents).length, Math.ceil((Object.keys(daily.newSents).length + remainingSents) / days))
+    : Object.keys(daily.newSents).length;
   return {
     daysLeft: examDaysLeft(),
     newDaysLeft: days,
@@ -1591,6 +1613,7 @@ function updateSprintBanner() {
 // 冲刺期把复习日期压到考前；allowExamDay 时最晚排到考试当天早上
 function capNextAt(dateStr, allowExamDay = false) {
   if (!sprintOn()) return dateStr;
+  if (todayStr() >= state.settings.examDate) return dateStr; // 考试当天/之后不再压回当天，避免立刻又到期
   const cap = allowExamDay ? state.settings.examDate : addDaysStr(state.settings.examDate, -1);
   return dateStr > cap ? cap : dateStr;
 }
@@ -1672,9 +1695,11 @@ function dueSentItems() {
     .sort((a, b) => String(getSentReview(a.id).nextAt).localeCompare(String(getSentReview(b.id).nextAt)));
 }
 function markSentGraduated(item) {
-  state.sentGraduated[item.id] = true;
-  state.sentMastered[item.id] = true;
-  delete state.sentReview[item.id];
+  sentTwinIds(item).forEach(id => {
+    state.sentGraduated[id] = true;
+    state.sentMastered[id] = true;
+    delete state.sentReview[id];
+  });
 }
 function scheduleSentKnow(item) {
   const r = getSentReview(item.id);
@@ -1688,30 +1713,29 @@ function scheduleSentKnow(item) {
     markSentGraduated(item);
     return { graduated: true };
   }
-  state.sentReview[item.id] = {
-    stage: stage + 1, nextAt, lastAt: todayStr(), lapses: r ? (r.lapses || 0) : 0
-  };
-  state.sentMastered[item.id] = true;
+  sentTwinIds(item).forEach(id => {
+    state.sentReview[id] = { stage: stage + 1, nextAt, lastAt: todayStr(), lapses: r ? (r.lapses || 0) : 0 };
+    state.sentMastered[id] = true;
+  });
   return { interval: daysBetween(todayStr(), nextAt), nextAt };
 }
 function scheduleSentFuzzy(item) {
-  delete state.sentGraduated[item.id];
   const r = getSentReview(item.id);
   const stage = r ? Math.max(0, (Number(r.stage) || 0) - 1) : 0;
-  state.sentReview[item.id] = {
-    stage, nextAt: capNextAt(todayStr(1), true), lastAt: todayStr(), lapses: r ? (r.lapses || 0) : 0
-  };
-  if (stage > 0) state.sentMastered[item.id] = true;
-  else delete state.sentMastered[item.id];
+  sentTwinIds(item).forEach(id => {
+    delete state.sentGraduated[id];
+    state.sentReview[id] = { stage, nextAt: capNextAt(todayStr(1), true), lastAt: todayStr(), lapses: r ? (r.lapses || 0) : 0 };
+    if (stage > 0) state.sentMastered[id] = true;
+    else delete state.sentMastered[id];
+  });
 }
 function scheduleSentForgot(item) {
   const r = getSentReview(item.id);
-  state.sentReview[item.id] = {
-    stage: 0, nextAt: capNextAt(todayStr(1), true), lastAt: todayStr(),
-    lapses: (r ? (r.lapses || 0) : 0) + 1
-  };
-  delete state.sentMastered[item.id];
-  delete state.sentGraduated[item.id];
+  sentTwinIds(item).forEach(id => {
+    state.sentReview[id] = { stage: 0, nextAt: capNextAt(todayStr(1), true), lastAt: todayStr(), lapses: (r ? (r.lapses || 0) : 0) + 1 };
+    delete state.sentMastered[id];
+    delete state.sentGraduated[id];
+  });
 }
 
 function saveState() {
@@ -1995,7 +2019,12 @@ function updateSubtitle() {
     const cnt = Object.keys(state.starred).filter(k => state.starred[k]).length;
     el.textContent = `我的生词本（${cnt} 词）`;
   } else {
-    el.textContent = "Reading A · Units 1–5（231 词）";
+    const info = sprintInfo();
+    el.textContent = info
+      ? (info.newDaysLeft > 0
+          ? `今日新词 ${info.wordDone}/${info.wordTarget} · 到期复习 ${info.dueWords} 词 · 距考试 ${info.daysLeft} 天`
+          : `考前清仓 · 到期复习 ${info.dueWords} 词 · 距考试 ${info.daysLeft} 天`)
+      : "Reading A · Units 1–5（231 词）";
   }
 }
 
@@ -2036,6 +2065,13 @@ function scheduleRetry(item) {
 function handleKnow() {
   if (!currentItem) return;
   const item = currentItem.item;
+  if (currentItem.graded) { // 点「上一个」回来重答不重复推进复习阶段
+    sessionPassed.add(item.id);
+    if (state.settings.quickNext) nextCard(true);
+    else { cardPhase = "reveal_know"; renderStudy(); }
+    return;
+  }
+  currentItem.graded = "know";
   if (!currentItem.isRetry && isGraduated(item.id)) {
     showToast("仍已背会，标记不变");
   } else if (!currentItem.isRetry) {
@@ -2058,6 +2094,7 @@ function handleKnow() {
 function handleGraduated() {
   if (!currentItem) return;
   const item = currentItem.item;
+  currentItem.graded = "graduated";
   markDailyNew("newWords", item.id, !getReview(item.id) && !isGraduated(item.id));
   markGraduated(item);
   saveState();
@@ -2077,6 +2114,7 @@ function handleUndoGraduated() {
   const item = currentItem.item;
   delete state.graduated[item.id];
   delete state.mastered[item.id];
+  currentItem.graded = null;
   saveState();
   sessionPassed.delete(item.id);
   cardPhase = "front";
@@ -2085,7 +2123,9 @@ function handleUndoGraduated() {
 
 function handleFuzzy() {
   if (!currentItem) return;
-  if (!currentItem.isRetry) {
+  if (!currentItem.graded) currentItem.graded = "fuzzy";
+  if (!currentItem.isRetry && currentItem.graded === "fuzzy" && !currentItem.fuzzyCounted) {
+    currentItem.fuzzyCounted = true;
     markDailyNew("newWords", currentItem.item.id, !getReview(currentItem.item.id) && !isGraduated(currentItem.item.id));
     scheduleFuzzy(currentItem.item);
     saveState();
@@ -2097,6 +2137,8 @@ function handleFuzzy() {
 function handleForgot() {
   if (!currentItem) return;
   const item = currentItem.item;
+  if (currentItem.graded === "forgot") { cardPhase = "reveal_forgot"; renderStudy(); return; }
+  currentItem.graded = "forgot";
   if (!currentItem.isRetry) {
     markDailyNew("newWords", item.id, !getReview(item.id) && !isGraduated(item.id));
     scheduleForgot(item);
@@ -2120,6 +2162,7 @@ function handleRecalledFromHint() {
 function handleUndoKnow() {
   if (!currentItem) return;
   const item = currentItem.item;
+  currentItem.graded = "forgot";
   scheduleForgot(item);
   state.mistakes[item.id] = (state.mistakes[item.id] || 0) + 1;
   saveState();
@@ -2603,10 +2646,12 @@ function renderSentences() {
     }
   };
   const sentForgot = () => {
+    if (currentSent.graded === "forgot") { sentPhase = "reveal_forgot"; renderSentences(); return; }
+    currentSent.graded = "forgot";
     if (!isRetry) {
       markSentDaily();
       scheduleSentForgot(item);
-      state.sentMistakes[item.id] = (state.sentMistakes[item.id] || 0) + 1;
+      sentTwinIds(item).forEach(id => { state.sentMistakes[id] = (state.sentMistakes[id] || 0) + 1; });
       saveState();
     }
     sentPassed.delete(item.id);
@@ -2616,6 +2661,8 @@ function renderSentences() {
   };
   if (sentPhase === "front") {
     document.getElementById("btnSentKnow").onclick = () => {
+      if (currentSent.graded) { sentPassed.add(item.id); sentPhase = "reveal_know"; renderSentences(); return; }
+      currentSent.graded = "know";
       if (!isRetry && isSentGraduated(item.id)) {
         showToast("仍已背会，标记不变");
       } else if (!isRetry) {
@@ -2631,7 +2678,9 @@ function renderSentences() {
       renderSentences();
     };
     document.getElementById("btnSentFuzzy").onclick = () => {
-      if (!isRetry) {
+      if (!currentSent.graded) currentSent.graded = "fuzzy";
+      if (!isRetry && !currentSent.fuzzyCounted) {
+        currentSent.fuzzyCounted = true;
         markSentDaily();
         scheduleSentFuzzy(item);
         saveState();
@@ -2641,6 +2690,7 @@ function renderSentences() {
     };
     document.getElementById("btnSentForgot").onclick = sentForgot;
     document.getElementById("btnSentGraduated").onclick = () => {
+      currentSent.graded = "graduated";
       markSentDaily();
       markSentGraduated(item);
       saveState();
@@ -2663,8 +2713,9 @@ function renderSentences() {
     const undoBtn = document.getElementById("btnSentUndoKnow");
     if (undoBtn) {
       undoBtn.onclick = () => {
+        currentSent.graded = "forgot";
         scheduleSentForgot(item);
-        state.sentMistakes[item.id] = (state.sentMistakes[item.id] || 0) + 1;
+        sentTwinIds(item).forEach(id => { state.sentMistakes[id] = (state.sentMistakes[id] || 0) + 1; });
         saveState();
         sentPassed.delete(item.id);
         scheduleSentRetry(item);
@@ -2676,8 +2727,8 @@ function renderSentences() {
     const undoGradBtn = document.getElementById("btnSentUndoGraduated");
     if (undoGradBtn) {
       undoGradBtn.onclick = () => {
-        delete state.sentGraduated[item.id];
-        delete state.sentMastered[item.id];
+        sentTwinIds(item).forEach(id => { delete state.sentGraduated[id]; delete state.sentMastered[id]; });
+        currentSent.graded = null;
         saveState();
         sentPassed.delete(item.id);
         sentPhase = "front";
@@ -3035,7 +3086,16 @@ document.getElementById("btnImport").onclick = () => {
   }
   try {
     const parsed = JSON.parse(raw);
-    state = normalizeState(parsed);
+    const knownKeys = ["mastered","graduated","review","starred","mistakes","sentMastered","sentGraduated","sentReview","sentStarred","sentMistakes","settings"];
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !knownKeys.some(k => k in parsed)) {
+      showToast("这不像是导出的进度文本，已取消导入（现有进度未动）");
+      return;
+    }
+    const incoming = normalizeState(parsed);
+    const inCnt = Object.keys(incoming.graduated).length + Object.keys(incoming.review).length;
+    const curCnt = Object.keys(state.graduated).length + Object.keys(state.review).length;
+    if (!confirm(`导入将覆盖现有进度（当前 ${curCnt} 词有记录，导入文本 ${inCnt} 词）。确定导入吗？`)) return;
+    state = incoming;
     saveState();
     applyTheme();
     initSession(false);

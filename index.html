@@ -2856,7 +2856,7 @@ function renderQuiz() {
       }).join("")}
     </div>
     ${answered ? `<div class="quiz-explain"><strong>${picked.toLowerCase() === item.answer.toLowerCase() ? "✓ 答对了" : "✗ 正确答案：" + escapeHtml(item.answer)}</strong><br>${escapeHtml(item.explain)}</div>
-    <div class="action-dock"><button class="act-btn act-next" id="btnQuizNext">${quizQueue.length ? "下一题 →" : "看结果"}</button></div>` : ""}
+    <div style="margin-top:14px;"><button class="act-btn act-next" id="btnQuizNext" style="width:100%;">${quizQueue.length ? "下一题 →" : "看结果"}</button></div>` : ""}
   </div>`;
   stage.querySelectorAll(".quiz-opt").forEach(btn => {
     btn.onclick = () => {
